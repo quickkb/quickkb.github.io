@@ -3,437 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://quickkb.github.io/" />
-  <title>QuickKB — Free Exact KB Image Compressor &amp; Passport Photo Resizer</title>
-  <meta name="description" content="Resize and compress photos to exact 20KB, 50KB, 100KB, US Visa (600×600), or Passport size online for free. Private by design — photos stay locally in your browser." />
-  <meta property="og:title" content="QuickKB — Free Exact KB Image &amp; Visa Photo Resizer" />
-  <meta property="og:description" content="Instantly reduce image size to exact KB inside your browser. Fast, free, and no uploads." />
+  <title>QuickKB — Free Exact KB Image Compressor, Signature &amp; Passport Photo Resizer</title>
+  <meta name="description" content="Resize, crop, and compress JPG, PNG, or WebP photos and signatures to exact 20KB, 50KB, 100KB, Passport (35×45mm), or US Visa (600×600 px) size online for free. Processed locally in your browser." />
+  <meta property="og:title" content="QuickKB — Free Exact KB Image &amp; Passport Photo Resizer" />
+  <meta property="og:description" content="Instantly reduce image size to exact KB inside your browser. Free, fast, no watermarks, and no server uploads." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quickkb.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="QuickKB — Free Exact KB Image Compressor &amp; Photo Resizer" />
+  <meta name="twitter:description" content="Compress images and signatures to 20KB, 50KB, 100KB, Passport 35×45mm, or US Visa 600×600 px locally in your browser." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "QuickKB",
+        "url": "https://quickkb.github.io/",
+        "description": "Free browser-based exact KB image compressor, signature resizer, passport photo maker, and US visa photo resizer."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "QuickKB Image Compressor & Photo Resizer",
+        "url": "https://quickkb.github.io/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Compress and resize JPG, PNG, or WebP images and signatures to exact KB targets (20KB, 50KB, 100KB, 240KB) or dimensions (35×45 mm, 600×600 px) locally using HTML5 Canvas.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos or signatures uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. QuickKB runs locally inside your own web browser using HTML5 Canvas technology. Your images remain on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress a large smartphone photo down to 20 KB, 50 KB, or 100 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The compression engine balances JPEG quality and image dimensions automatically to fit multi-megabyte phone photos under your target KB limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my Passport or US Visa photo look stretched?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When you set both width and height (such as 600×600 px or 413×531 px), QuickKB uses proportional cropping so your face keeps its natural proportions. You can also adjust Upper, Center, or Lower framing for tall selfies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is QuickKB free to use on mobile and desktop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, QuickKB works free on Android, iPhone, Windows, and Mac browsers with no watermarks and no account sign-up required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
-      --success-bg: #f0fdf4;
-      --radius: 14px;
-    }
-
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --primary: #2563eb; --primary-hover: #1d4ed8; --success: #16a34a; --success-bg: #f0fdf4; --radius: 14px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .nav {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand span {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.78rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 980px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .brand span { background: var(--primary); color: #fff; font-size: 0.78rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .nav-links { display: flex; gap: 14px; font-size: 0.9rem; white-space: nowrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
     .nav-links a:hover { color: var(--primary); }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
-      line-height: 1.2;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    .privacy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .tool-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
-      margin-bottom: 28px;
-    }
-
-    .dropzone {
-      border: 2px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 34px 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #f8fafc;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-
+    main { max-width: 980px; margin: 0 auto; padding: 24px 18px 56px; }
+    .hero { text-align: center; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); max-width: 670px; margin: 0 auto; font-size: 1rem; }
+    .privacy-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05); margin-bottom: 28px; }
+    .dropzone { border: 2px dashed #94a3b8; border-radius: 12px; padding: 34px 18px; text-align: center; cursor: pointer; transition: all 0.2s ease; background: #f8fafc; }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: #eff6ff; }
     .dropzone-icon { font-size: 2.2rem; margin-bottom: 8px; }
     .dropzone strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
     .dropzone small { color: var(--muted); font-size: 0.88rem; }
     .hidden { display: none !important; }
-
-    .section-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 20px 0 10px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
+    .section-label { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 20px 0 10px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
     .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
     .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .field input:focus, .field select:focus {
-      outline: 2px solid #bfdbfe;
-      border-color: var(--primary);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex: 1;
-      min-width: 180px;
-      transition: background 0.15s ease;
-    }
-
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--text); }
+    .field input:focus, .field select:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; flex: 1; min-width: 180px; transition: background 0.15s ease; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .result-box {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
+    .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    .result-box { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
     .stat strong { font-size: 1.12rem; color: var(--text); }
     .stat.highlight strong { color: var(--success); }
-
-    .preview-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .preview-wrap img {
-      max-width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      object-fit: contain;
-      background: #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    .btn-download {
-      display: inline-block;
-      background: var(--success);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 26px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-align: center;
-      width: 100%;
-      max-width: 340px;
-    }
-
+    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .preview-wrap img { max-width: 100%; max-height: 320px; border-radius: 8px; object-fit: contain; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+    .btn-download { display: inline-block; background: var(--success); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-align: center; width: 100%; max-width: 340px; }
     .btn-download:hover { background: #15803d; }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Dedicated Tool Cards */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .mini-tool-card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-
-    .mini-tool-card:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-2px);
-    }
-
-    .mini-tool-card strong {
-      font-size: 1.02rem;
-      color: var(--primary);
-    }
-
-    .mini-tool-card span {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .mini-tool-card em {
-      font-style: normal;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 4px;
-    }
-
-    /* Info Sections */
-    .content-section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-
+    .status-msg { margin-top: 10px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+    .mini-tool-card { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--text); transition: all 0.15s ease; }
+    .mini-tool-card:hover { border-color: var(--primary); background: #eff6ff; transform: translateY(-2px); }
+    .mini-tool-card strong { font-size: 1.02rem; color: var(--primary); }
+    .mini-tool-card span { font-size: 0.88rem; color: var(--muted); }
+    .mini-tool-card em { font-style: normal; font-size: 0.84rem; font-weight: 700; color: var(--text); margin-top: 4px; }
+    .content-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
     .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
     .content-section p, .content-section li { color: var(--muted); font-size: 0.96rem; margin-bottom: 8px; }
     .content-section ol { padding-left: 20px; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; font-weight: 700; color: var(--text); }
     td { color: var(--muted); }
-    td a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    td a:hover { text-decoration: underline; }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: #fff;
-    }
-
+    td a, p a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    td a:hover, p a:hover { text-decoration: underline; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
     summary { font-weight: 600; cursor: pointer; color: var(--text); }
     details p { margin-top: 8px; margin-bottom: 0; }
-
-    footer {
-      text-align: center;
-      padding: 24px 18px 40px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 10px;
-    }
-
+    footer { text-align: center; padding: 24px 18px 40px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); background: var(--card); }
+    footer .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--primary); }
-
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .tool-card { padding: 16px; }
-      th, td { padding: 8px 6px; font-size: 0.85rem; }
-    }
+    @media (max-width: 780px) { .nav-links { display: none; } .tool-card { padding: 16px; } th, td { padding: 8px 6px; font-size: 0.85rem; } }
   </style>
 </head>
 <body>
@@ -442,10 +158,13 @@
     <div class="nav">
       <a href="/" class="brand">QuickKB <span>FREE</span></a>
       <nav class="nav-links">
-        <a href="/resize-image-to-20kb.html">20KB Tool</a>
-        <a href="/compress-image-to-50kb.html">50KB Tool</a>
+        <a href="/resize-image-to-20kb.html">20KB</a>
+        <a href="/signature-resizer-20kb.html">Signature</a>
+        <a href="/compress-image-to-50kb.html">50KB</a>
+        <a href="/compress-image-to-100kb.html">100KB</a>
+        <a href="/passport-photo-resizer.html">Passport</a>
         <a href="/us-visa-photo-resizer.html">US Visa</a>
-        <a href="#sizes">Photo Sizes</a>
+        <a href="/about.html">About</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -454,7 +173,7 @@
   <main>
     <section class="hero">
       <h1>Resize Image to Exact KB Online</h1>
-      <p>Instantly compress JPG, PNG, or WebP photos to 20KB, 50KB, 100KB, Passport, or US Visa size right in your browser—no uploads and no sign-up.</p>
+      <p>Instantly compress JPG, PNG, or WebP photos and signatures to 20KB, 50KB, 100KB, Passport (35×45 mm), or US Visa (600×600 px) size right in your browser—no uploads and no sign-up.</p>
       <div class="privacy-pill">Private by design — Processed locally in your browser</div>
     </section>
 
@@ -516,24 +235,11 @@
 
       <div id="resultBox" class="result-box hidden">
         <div class="stats-row">
-          <div class="stat">
-            <span>Original Size</span>
-            <strong id="origSizeText">—</strong>
-          </div>
-          <div class="stat highlight">
-            <span>New Size</span>
-            <strong id="newSizeText">—</strong>
-          </div>
-          <div class="stat">
-            <span>Dimensions</span>
-            <strong id="dimsText">—</strong>
-          </div>
-          <div class="stat highlight">
-            <span>Reduced By</span>
-            <strong id="savedText">—</strong>
-          </div>
+          <div class="stat"><span>Original Size</span><strong id="origSizeText">—</strong></div>
+          <div class="stat highlight"><span>New Size</span><strong id="newSizeText">—</strong></div>
+          <div class="stat"><span>Dimensions</span><strong id="dimsText">—</strong></div>
+          <div class="stat highlight"><span>Reduced By</span><strong id="savedText">—</strong></div>
         </div>
-
         <div class="preview-wrap">
           <img id="previewImg" alt="Compressed image preview" />
           <a id="downloadBtn" class="btn-download" download="quickkb-resized.jpg">Download Resized Photo</a>
@@ -542,18 +248,33 @@
     </section>
 
     <section id="tools" class="content-section">
-      <h2>Dedicated QuickKB Tools</h2>
-      <p>Need a preset tailored to a specific upload rule? Jump straight to one of our focused browser tools:</p>
+      <h2>All Dedicated QuickKB Tools</h2>
+      <p>Choose a tool tuned to your exact portal rule, signature box, or passport dimension:</p>
       <div class="tools-grid">
         <a href="/resize-image-to-20kb.html" class="mini-tool-card">
           <strong>Resize Image to 20KB</strong>
-          <span>Signatures, thumb impressions, and strict 10–20 KB portal limits.</span>
+          <span>Reduce photos and small documents neatly under 10 KB, 15 KB, or 20 KB.</span>
           <em>Open 20KB Tool &rarr;</em>
+        </a>
+        <a href="/signature-resizer-20kb.html" class="mini-tool-card">
+          <strong>Signature Resizer (20KB)</strong>
+          <span>Fit signatures into 140×60 or 300×100 px with optional paper whitening.</span>
+          <em>Open Signature Tool &rarr;</em>
         </a>
         <a href="/compress-image-to-50kb.html" class="mini-tool-card">
           <strong>Compress Image to 50KB</strong>
-          <span>Exam applications, recruitment portals, ID cards, and 3.5×4.5cm photos.</span>
+          <span>Ideal for exam applications, recruitment portals, ID cards, and 3.5×4.5cm photos.</span>
           <em>Open 50KB Tool &rarr;</em>
+        </a>
+        <a href="/compress-image-to-100kb.html" class="mini-tool-card">
+          <strong>Compress Image to 100KB</strong>
+          <span>Keep ID proofs, scanned certificates, and resume photos crisp under 100 KB.</span>
+          <em>Open 100KB Tool &rarr;</em>
+        </a>
+        <a href="/passport-photo-resizer.html" class="mini-tool-card">
+          <strong>Passport Photo Resizer</strong>
+          <span>Crop and shrink portraits to 35×45 mm (413×531 px) or 50×70 mm size.</span>
+          <em>Open Passport Tool &rarr;</em>
         </a>
         <a href="/us-visa-photo-resizer.html" class="mini-tool-card">
           <strong>US Visa Photo Resizer</strong>
@@ -566,9 +287,9 @@
     <section id="how-to-use" class="content-section">
       <h2>How to Resize an Image to Exact KB</h2>
       <ol>
-        <li><strong>Upload your photo:</strong> Tap the upload box above and select any JPG, PNG, or WebP image from your phone or computer.</li>
-        <li><strong>Select a preset or custom KB:</strong> Pick a one-tap option like 20KB, 50KB, US Visa, or Passport, or type your own target KB.</li>
-        <li><strong>Compress &amp; download:</strong> Click <em>Compress &amp; Resize Image</em>, review the preview and final file size, and save your photo.</li>
+        <li><strong>Upload your photo:</strong> Tap the upload box above and select any JPG, PNG, or WebP picture from Android, iPhone, Windows, or Mac.</li>
+        <li><strong>Select a preset or custom KB:</strong> Pick a one-tap option like 20KB, 50KB, 100KB, Passport, or US Visa, or enter your own target KB limit.</li>
+        <li><strong>Compress &amp; download:</strong> Click <em>Compress &amp; Resize Image</em>, review the preview and final file size, and save your JPG or WebP file.</li>
       </ol>
       <p><strong>Decimal-safe KB limits:</strong> Online forms count 1 KB as either 1,000 bytes or 1,024 bytes. QuickKB targets the stricter 1,000-byte limit so your resized image typically passes both checks smoothly.</p>
     </section>
@@ -582,15 +303,21 @@
             <th>Application Type</th>
             <th>Typical Size Limit</th>
             <th>Dimensions</th>
-            <th>Quick Tool</th>
+            <th>Dedicated Tool</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Digital Signatures &amp; Small Uploads</td>
+            <td>Small Photos &amp; Strict Uploads</td>
             <td>10 KB – 20 KB</td>
-            <td>Auto / Wide aspect</td>
-            <td><a href="/resize-image-to-20kb.html">20KB Tool</a></td>
+            <td>Auto / Compact</td>
+            <td><a href="/resize-image-to-20kb.html">20KB Photo</a></td>
+          </tr>
+          <tr>
+            <td>Digital Signatures &amp; Thumbprints</td>
+            <td>10 KB – 20 KB</td>
+            <td>140×60 / 300×100 px</td>
+            <td><a href="/signature-resizer-20kb.html">Signature Tool</a></td>
           </tr>
           <tr>
             <td>Online Exam &amp; Job Application Photos</td>
@@ -599,16 +326,22 @@
             <td><a href="/compress-image-to-50kb.html">50KB Tool</a></td>
           </tr>
           <tr>
-            <td>US Visa (Square 2×2 in)</td>
-            <td>Usually under 240 KB</td>
-            <td>600 × 600 px</td>
-            <td><a href="/us-visa-photo-resizer.html">US Visa Tool</a></td>
+            <td>ID Proofs, Scans &amp; Admissions</td>
+            <td>80 KB – 200 KB</td>
+            <td>Auto Ratio</td>
+            <td><a href="/compress-image-to-100kb.html">100KB Tool</a></td>
           </tr>
           <tr>
             <td>Standard Passport (35×45 mm)</td>
             <td>50 KB – 200 KB</td>
             <td>413 × 531 px</td>
-            <td>Preset above</td>
+            <td><a href="/passport-photo-resizer.html">Passport Tool</a></td>
+          </tr>
+          <tr>
+            <td>US Visa (Square 2×2 in)</td>
+            <td>Usually under 240 KB</td>
+            <td>600 × 600 px</td>
+            <td><a href="/us-visa-photo-resizer.html">US Visa Tool</a></td>
           </tr>
         </tbody>
       </table>
@@ -617,37 +350,40 @@
     <section id="faq" class="content-section">
       <h2>Frequently Asked Questions</h2>
       <details>
-        <summary>Are my photos uploaded to any server?</summary>
+        <summary>Are my photos or signatures uploaded to any server?</summary>
         <p>No. QuickKB runs locally inside your own web browser using HTML5 Canvas technology. Your images remain on your device.</p>
       </details>
       <details>
-        <summary>Can I compress a large smartphone photo down to 20 KB or 50 KB?</summary>
-        <p>Yes. The compression engine balances image quality and dimensions automatically to fit multi-megabyte phone photos under your target KB limit.</p>
+        <summary>Can I compress a large smartphone photo down to 20 KB, 50 KB, or 100 KB?</summary>
+        <p>Yes. The compression engine balances JPEG quality and image dimensions automatically to fit multi-megabyte phone photos under your target KB limit.</p>
       </details>
       <details>
-        <summary>Will my Passport or Visa photo look stretched?</summary>
-        <p>No. When you set both width and height (such as 600×600 px), QuickKB uses proportional cropping so your face keeps its natural proportions. You can adjust Upper, Center, or Lower framing for tall selfies.</p>
+        <summary>Will my Passport or US Visa photo look stretched?</summary>
+        <p>No. When you set both width and height (such as 600×600 px or 413×531 px), QuickKB uses proportional cropping so your face keeps its natural proportions. You can also adjust Upper, Center, or Lower framing for tall selfies.</p>
       </details>
       <details>
         <summary>Is QuickKB free to use on mobile and desktop?</summary>
-        <p>Yes, it is free with no watermarks and no account sign-up required.</p>
+        <p>Yes, QuickKB works free on Android, iPhone, Windows, and Mac browsers with no watermarks and no account sign-up required.</p>
       </details>
     </section>
 
     <section id="privacy" class="content-section">
       <h2>About &amp; Privacy</h2>
-      <p>QuickKB is a lightweight, browser-based image utility built to help students, job applicants, and travelers resize photos for online forms quickly and privately. Because resizing happens locally on your device, we do not store, view, or transfer the photos you select.</p>
+      <p>QuickKB is a lightweight, browser-based image utility built to help students, job applicants, and travelers resize photos for online forms quickly and privately. Learn more on our <a href="/about.html">About page</a>, review our <a href="/privacy.html">Privacy Policy</a>, or send feedback via our <a href="/contact.html">Contact page</a>.</p>
     </section>
   </main>
 
   <footer>
     <div class="footer-links">
-      <a href="/resize-image-to-20kb.html">Resize to 20KB</a>
-      <a href="/compress-image-to-50kb.html">Compress to 50KB</a>
-      <a href="/us-visa-photo-resizer.html">US Visa Photo</a>
-      <a href="#sizes">Photo Sizes</a>
-      <a href="#faq">FAQ</a>
-      <a href="#privacy">Privacy</a>
+      <a href="/resize-image-to-20kb.html">20KB Photo</a>
+      <a href="/signature-resizer-20kb.html">Signature</a>
+      <a href="/compress-image-to-50kb.html">50KB Tool</a>
+      <a href="/compress-image-to-100kb.html">100KB Tool</a>
+      <a href="/passport-photo-resizer.html">Passport</a>
+      <a href="/us-visa-photo-resizer.html">US Visa</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/contact.html">Contact</a>
     </div>
     <p>&copy; <span id="year"></span> QuickKB. Free browser-based image resizer.</p>
   </footer>
