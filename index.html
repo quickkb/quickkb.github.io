@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="canonical" href="https://quickkb.github.io/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://quickkb.github.io/" />
   <title>QuickKB — Free Exact KB Image Compressor &amp; Passport Photo Resizer</title>
-  <meta name="description" content="Resize and compress photos to exact 20KB, 50KB, 100KB, US Visa, or Passport size online for free. 100% private — photos never leave your device." />
+  <meta name="description" content="Resize and compress photos to exact 20KB, 50KB, 100KB, US Visa (600×600), or Passport size online for free. Private by design — photos stay locally in your browser." />
   <meta property="og:title" content="QuickKB — Free Exact KB Image &amp; Visa Photo Resizer" />
-  <meta property="og:description" content="Instantly reduce image size to exact KB in your browser. Fast, free, and 100% private." />
+  <meta property="og:description" content="Instantly reduce image size to exact KB inside your browser. Fast, free, and no uploads." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quickkb.github.io/" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -103,7 +104,7 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto;
       font-size: 1rem;
     }
@@ -128,7 +129,7 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .dropzone {
@@ -146,22 +147,9 @@
       background: #eff6ff;
     }
 
-    .dropzone-icon {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-    }
-
-    .dropzone strong {
-      display: block;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
-    }
-
-    .dropzone small {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
+    .dropzone-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .dropzone strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .dropzone small { color: var(--muted); font-size: 0.88rem; }
     .hidden { display: none !important; }
 
     .section-label {
@@ -191,20 +179,12 @@
       transition: all 0.15s ease;
     }
 
-    .preset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .preset-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .controls-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
@@ -296,11 +276,7 @@
       text-transform: uppercase;
     }
 
-    .stat strong {
-      font-size: 1.12rem;
-      color: var(--text);
-    }
-
+    .stat strong { font-size: 1.12rem; color: var(--text); }
     .stat.highlight strong { color: var(--success); }
 
     .preview-wrap {
@@ -334,7 +310,7 @@
       font-size: 1rem;
       text-align: center;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .btn-download:hover { background: #15803d; }
@@ -346,7 +322,52 @@
       text-align: center;
     }
 
-    /* SEO Content & Info Sections */
+    /* Dedicated Tool Cards */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-tool-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .mini-tool-card:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .mini-tool-card strong {
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .mini-tool-card span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mini-tool-card em {
+      font-style: normal;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    /* Info Sections */
     .content-section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -355,20 +376,9 @@
       margin-bottom: 22px;
     }
 
-    .content-section h2 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-    }
-
-    .content-section p, .content-section li {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 8px;
-    }
-
-    .content-section ol {
-      padding-left: 20px;
-    }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p, .content-section li { color: var(--muted); font-size: 0.96rem; margin-bottom: 8px; }
+    .content-section ol { padding-left: 20px; }
 
     table {
       width: 100%;
@@ -383,13 +393,10 @@
       border-bottom: 1px solid var(--border);
     }
 
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--text);
-    }
-
+    th { background: #f8fafc; font-weight: 700; color: var(--text); }
     td { color: var(--muted); }
+    td a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    td a:hover { text-decoration: underline; }
 
     details {
       border: 1px solid var(--border);
@@ -399,16 +406,8 @@
       background: #fff;
     }
 
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    details p {
-      margin-top: 8px;
-      margin-bottom: 0;
-    }
+    summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    details p { margin-top: 8px; margin-bottom: 0; }
 
     footer {
       text-align: center;
@@ -427,14 +426,10 @@
       margin-bottom: 10px;
     }
 
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
+    footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--primary); }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .nav-links { display: none; }
       .tool-card { padding: 16px; }
       th, td { padding: 8px 6px; font-size: 0.85rem; }
@@ -445,12 +440,13 @@
 
   <header>
     <div class="nav">
-      <a href="#" class="brand">QuickKB <span>FREE</span></a>
+      <a href="/" class="brand">QuickKB <span>FREE</span></a>
       <nav class="nav-links">
-        <a href="#how-to-use">How to Use</a>
+        <a href="/resize-image-to-20kb.html">20KB Tool</a>
+        <a href="/compress-image-to-50kb.html">50KB Tool</a>
+        <a href="/us-visa-photo-resizer.html">US Visa</a>
         <a href="#sizes">Photo Sizes</a>
         <a href="#faq">FAQ</a>
-        <a href="#privacy">Privacy</a>
       </nav>
     </div>
   </header>
@@ -458,8 +454,8 @@
   <main>
     <section class="hero">
       <h1>Resize Image to Exact KB Online</h1>
-      <p>Instantly compress JPG, PNG, or WebP photos to 20KB, 50KB, 100KB, Passport, or Visa size without losing clarity.</p>
-      <div class="privacy-pill">100% Private — Processed locally in your browser</div>
+      <p>Instantly compress JPG, PNG, or WebP photos to 20KB, 50KB, 100KB, Passport, or US Visa size right in your browser—no uploads and no sign-up.</p>
+      <div class="privacy-pill">Private by design — Processed locally in your browser</div>
     </section>
 
     <section class="tool-card">
@@ -468,7 +464,7 @@
       <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an image">
         <div class="dropzone-icon">🖼️</div>
         <strong id="dropTitle">Tap or Drag &amp; Drop Your Photo Here</strong>
-        <small id="dropSub">Supports JPG, PNG, WebP — Works offline after loading</small>
+        <small id="dropSub">Supports JPG, PNG, WebP — Works directly on your device</small>
       </div>
 
       <div class="section-label">1. Choose a Quick Preset</div>
@@ -476,7 +472,7 @@
         <button type="button" class="preset-btn active" data-kb="50" data-w="" data-h="">50 KB (Forms)</button>
         <button type="button" class="preset-btn" data-kb="20" data-w="" data-h="">20 KB (Sign/Small)</button>
         <button type="button" class="preset-btn" data-kb="100" data-w="" data-h="">100 KB (Standard)</button>
-        <button type="button" class="preset-btn" data-kb="200" data-w="600" data-h="600">US Visa (600×600)</button>
+        <button type="button" class="preset-btn" data-kb="240" data-w="600" data-h="600">US Visa (600×600)</button>
         <button type="button" class="preset-btn" data-kb="100" data-w="413" data-h="531">Passport (35×45mm)</button>
         <button type="button" class="preset-btn" data-kb="150" data-w="1080" data-h="1080">Square DP (1080×1080)</button>
       </div>
@@ -494,6 +490,14 @@
         <div class="field">
           <label for="targetH">Height (px - Optional)</label>
           <input type="number" id="targetH" placeholder="Auto" min="50" max="4000" />
+        </div>
+        <div class="field">
+          <label for="cropAlign">Framing (if cropped)</label>
+          <select id="cropAlign">
+            <option value="0.2">Upper (Best for Selfies)</option>
+            <option value="0.5" selected>Center</option>
+            <option value="0.8">Lower</option>
+          </select>
         </div>
         <div class="field">
           <label for="formatSelect">Output Format</label>
@@ -532,8 +536,30 @@
 
         <div class="preview-wrap">
           <img id="previewImg" alt="Compressed image preview" />
-          <a id="downloadBtn" class="btn-download" download="resized-photo.jpg">Download Resized Photo</a>
+          <a id="downloadBtn" class="btn-download" download="quickkb-resized.jpg">Download Resized Photo</a>
         </div>
+      </div>
+    </section>
+
+    <section id="tools" class="content-section">
+      <h2>Dedicated QuickKB Tools</h2>
+      <p>Need a preset tailored to a specific upload rule? Jump straight to one of our focused browser tools:</p>
+      <div class="tools-grid">
+        <a href="/resize-image-to-20kb.html" class="mini-tool-card">
+          <strong>Resize Image to 20KB</strong>
+          <span>Signatures, thumb impressions, and strict 10–20 KB portal limits.</span>
+          <em>Open 20KB Tool &rarr;</em>
+        </a>
+        <a href="/compress-image-to-50kb.html" class="mini-tool-card">
+          <strong>Compress Image to 50KB</strong>
+          <span>Exam applications, recruitment portals, ID cards, and 3.5×4.5cm photos.</span>
+          <em>Open 50KB Tool &rarr;</em>
+        </a>
+        <a href="/us-visa-photo-resizer.html" class="mini-tool-card">
+          <strong>US Visa Photo Resizer</strong>
+          <span>Square 600×600 or 1200×1200 px JPEG under 240 KB with face framing.</span>
+          <em>Open Visa Tool &rarr;</em>
+        </a>
       </div>
     </section>
 
@@ -542,40 +568,47 @@
       <ol>
         <li><strong>Upload your photo:</strong> Tap the upload box above and select any JPG, PNG, or WebP image from your phone or computer.</li>
         <li><strong>Select a preset or custom KB:</strong> Pick a one-tap option like 20KB, 50KB, US Visa, or Passport, or type your own target KB.</li>
-        <li><strong>Compress &amp; download:</strong> Click <em>Compress &amp; Resize Image</em>. Your resized photo appears instantly and is ready to download.</li>
+        <li><strong>Compress &amp; download:</strong> Click <em>Compress &amp; Resize Image</em>, review the preview and final file size, and save your photo.</li>
       </ol>
+      <p><strong>Decimal-safe KB limits:</strong> Online forms count 1 KB as either 1,000 bytes or 1,024 bytes. QuickKB targets the stricter 1,000-byte limit so your resized image typically passes both checks smoothly.</p>
     </section>
 
     <section id="sizes" class="content-section">
       <h2>Popular Online Form, Visa &amp; Passport Photo Sizes</h2>
+      <p>Official requirements vary by portal and year, so always confirm exact limits in your application instructions before submitting.</p>
       <table>
         <thead>
           <tr>
             <th>Application Type</th>
-            <th>Recommended Size</th>
+            <th>Typical Size Limit</th>
             <th>Dimensions</th>
+            <th>Quick Tool</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>US Visa (DS-160)</td>
-            <td>Under 240 KB</td>
-            <td>600 × 600 px (2×2 in)</td>
-          </tr>
-          <tr>
-            <td>Indian Govt Exams (SSC / UPSC / PAN)</td>
-            <td>20 KB – 50 KB</td>
-            <td>3.5 × 4.5 cm</td>
-          </tr>
-          <tr>
-            <td>UK / Schengen / Global Passport</td>
-            <td>50 KB – 200 KB</td>
-            <td>413 × 531 px (35×45 mm)</td>
-          </tr>
-          <tr>
-            <td>Digital Signature Upload</td>
+            <td>Digital Signatures &amp; Small Uploads</td>
             <td>10 KB – 20 KB</td>
             <td>Auto / Wide aspect</td>
+            <td><a href="/resize-image-to-20kb.html">20KB Tool</a></td>
+          </tr>
+          <tr>
+            <td>Online Exam &amp; Job Application Photos</td>
+            <td>20 KB – 50 KB</td>
+            <td>3.5 × 4.5 cm</td>
+            <td><a href="/compress-image-to-50kb.html">50KB Tool</a></td>
+          </tr>
+          <tr>
+            <td>US Visa (Square 2×2 in)</td>
+            <td>Usually under 240 KB</td>
+            <td>600 × 600 px</td>
+            <td><a href="/us-visa-photo-resizer.html">US Visa Tool</a></td>
+          </tr>
+          <tr>
+            <td>Standard Passport (35×45 mm)</td>
+            <td>50 KB – 200 KB</td>
+            <td>413 × 531 px</td>
+            <td>Preset above</td>
           </tr>
         </tbody>
       </table>
@@ -585,37 +618,38 @@
       <h2>Frequently Asked Questions</h2>
       <details>
         <summary>Are my photos uploaded to any server?</summary>
-        <p>No. QuickKB runs 100% inside your own web browser using HTML5 Canvas technology. Your images never leave your phone or computer.</p>
+        <p>No. QuickKB runs locally inside your own web browser using HTML5 Canvas technology. Your images remain on your device.</p>
       </details>
       <details>
-        <summary>Can I compress a 5 MB phone photo down to 20 KB or 50 KB?</summary>
-        <p>Yes. Our smart compression engine automatically balances image quality and resolution to bring large smartphone photos neatly under your exact KB limit.</p>
+        <summary>Can I compress a large smartphone photo down to 20 KB or 50 KB?</summary>
+        <p>Yes. The compression engine balances image quality and dimensions automatically to fit multi-megabyte phone photos under your target KB limit.</p>
       </details>
       <details>
         <summary>Will my Passport or Visa photo look stretched?</summary>
-        <p>No. When you set both width and height (such as 600×600 for a US Visa), QuickKB uses automatic center-cropping so your photo keeps its natural proportions.</p>
+        <p>No. When you set both width and height (such as 600×600 px), QuickKB uses proportional cropping so your face keeps its natural proportions. You can adjust Upper, Center, or Lower framing for tall selfies.</p>
       </details>
       <details>
         <summary>Is QuickKB free to use on mobile and desktop?</summary>
-        <p>Yes, it is completely free with no watermarks, no daily limits, and no account sign-up required.</p>
+        <p>Yes, it is free with no watermarks and no account sign-up required.</p>
       </details>
     </section>
 
     <section id="privacy" class="content-section">
-      <h2>Privacy Policy &amp; About QuickKB</h2>
-      <p>QuickKB is a free online utility built to help students, job applicants, and travelers prepare photos for online portals quickly and safely. Because all image processing happens locally on your device, we do not store, view, or share any files you select.</p>
-      <p>For feedback or support inquiries, you can reach the site administrator via the contact email listed on your domain.</p>
+      <h2>About &amp; Privacy</h2>
+      <p>QuickKB is a lightweight, browser-based image utility built to help students, job applicants, and travelers resize photos for online forms quickly and privately. Because resizing happens locally on your device, we do not store, view, or transfer the photos you select.</p>
     </section>
   </main>
 
   <footer>
     <div class="footer-links">
-      <a href="#how-to-use">How to Use</a>
+      <a href="/resize-image-to-20kb.html">Resize to 20KB</a>
+      <a href="/compress-image-to-50kb.html">Compress to 50KB</a>
+      <a href="/us-visa-photo-resizer.html">US Visa Photo</a>
       <a href="#sizes">Photo Sizes</a>
       <a href="#faq">FAQ</a>
-      <a href="#privacy">Privacy Policy</a>
+      <a href="#privacy">Privacy</a>
     </div>
-    <p>&copy; <span id="year"></span> QuickKB. All rights reserved.</p>
+    <p>&copy; <span id="year"></span> QuickKB. Free browser-based image resizer.</p>
   </footer>
 
   <script>
@@ -629,6 +663,7 @@
     const targetKbInput = document.getElementById("targetKb");
     const targetWInput = document.getElementById("targetW");
     const targetHInput = document.getElementById("targetH");
+    const cropAlignSelect = document.getElementById("cropAlign");
     const formatSelect = document.getElementById("formatSelect");
     const compressBtn = document.getElementById("compressBtn");
     const resetBtn = document.getElementById("resetBtn");
@@ -648,8 +683,7 @@
     function formatBytes(bytes) {
       if (bytes < 1024) return bytes + " B";
       const kb = bytes / 1024;
-      if (kb < 1024) return kb.toFixed(1) + " KB";
-      return (kb / 1024).toFixed(2) + " MB";
+      return kb < 1024 ? kb.toFixed(1) + " KB" : (kb / 1024).toFixed(2) + " MB";
     }
 
     dropzone.addEventListener("click", () => fileInput.click());
@@ -702,6 +736,7 @@
         resultBox.classList.add("hidden");
       };
       img.onerror = () => {
+        URL.revokeObjectURL(tempUrl);
         statusMsg.textContent = "Could not load this image. Please try another photo.";
       };
       img.src = tempUrl;
@@ -714,6 +749,7 @@
         targetKbInput.value = btn.dataset.kb;
         targetWInput.value = btn.dataset.w;
         targetHInput.value = btn.dataset.h;
+        cropAlignSelect.value = btn.dataset.w && btn.dataset.h ? "0.2" : "0.5";
       });
     });
 
@@ -724,24 +760,27 @@
     });
 
     resetBtn.addEventListener("click", () => {
+      if (currentOutputUrl) {
+        URL.revokeObjectURL(currentOutputUrl);
+        currentOutputUrl = null;
+      }
       currentFile = null;
       loadedImg = null;
       fileInput.value = "";
       dropTitle.textContent = "Tap or Drag & Drop Your Photo Here";
-      dropSub.textContent = "Supports JPG, PNG, WebP — Works offline after loading";
+      dropSub.textContent = "Supports JPG, PNG, WebP — Works directly on your device";
       compressBtn.disabled = true;
       resetBtn.classList.add("hidden");
       resultBox.classList.add("hidden");
       statusMsg.textContent = "";
     });
 
-    function drawImageToCanvas(img, width, height, coverCrop) {
+    function drawImageToCanvas(img, width, height, coverCrop, alignRatio) {
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(width));
       canvas.height = Math.max(1, Math.round(height));
       const ctx = canvas.getContext("2d");
 
-      // White background prevents transparent PNGs from turning black in JPEG
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -752,10 +791,10 @@
 
         if (srcRatio > dstRatio) {
           sw = img.naturalHeight * dstRatio;
-          sx = (img.naturalWidth - sw) / 2;
+          sx = (img.naturalWidth - sw) * 0.5;
         } else {
           sh = img.naturalWidth / dstRatio;
-          sy = (img.naturalHeight - sh) / 2;
+          sy = (img.naturalHeight - sh) * alignRatio;
         }
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
       } else {
@@ -765,22 +804,23 @@
     }
 
     function canvasToBlob(canvas, mime, quality) {
-      return new Promise((resolve) => {
-        canvas.toBlob((blob) => resolve(blob), mime, quality);
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Compression failed"));
+        }, mime, quality);
       });
     }
 
     async function findBestQuality(canvas, mime, targetBytes) {
-      let highBlob = await canvasToBlob(canvas, mime, 0.94);
+      const highBlob = await canvasToBlob(canvas, mime, 0.94);
       if (highBlob.size <= targetBytes) return highBlob;
 
       let low = 0.08;
       let high = 0.94;
       let bestBlob = await canvasToBlob(canvas, mime, low);
 
-      if (bestBlob.size > targetBytes) {
-        return bestBlob;
-      }
+      if (bestBlob.size > targetBytes) return bestBlob;
 
       for (let i = 0; i < 8; i++) {
         const mid = (low + high) / 2;
@@ -799,75 +839,81 @@
       if (!loadedImg || !currentFile) return;
 
       const targetKB = Math.max(5, Math.min(5000, Number(targetKbInput.value) || 50));
-      const targetBytes = targetKB * 1024;
+      const targetBytes = Math.max(4000, Math.floor(targetKB * 1000));
       const mime = formatSelect.value;
       const ext = mime === "image/webp" ? "webp" : "jpg";
 
       const reqW = Number(targetWInput.value) || 0;
       const reqH = Number(targetHInput.value) || 0;
+      const alignRatio = Number(cropAlignSelect.value);
       const fixedBoth = reqW > 0 && reqH > 0;
 
-      let outW = loadedImg.naturalWidth;
-      let outH = loadedImg.naturalHeight;
+      let baseW = loadedImg.naturalWidth;
+      let baseH = loadedImg.naturalHeight;
 
       if (fixedBoth) {
-        outW = reqW;
-        outH = reqH;
+        baseW = reqW;
+        baseH = reqH;
       } else if (reqW > 0) {
-        outW = reqW;
-        outH = Math.round(loadedImg.naturalHeight * (reqW / loadedImg.naturalWidth));
+        baseW = reqW;
+        baseH = Math.round(loadedImg.naturalHeight * (reqW / loadedImg.naturalWidth));
       } else if (reqH > 0) {
-        outH = reqH;
-        outW = Math.round(loadedImg.naturalWidth * (reqH / loadedImg.naturalHeight));
-      } else if (outW > 2200 || outH > 2200) {
-        const ratio = Math.min(2200 / outW, 2200 / outH);
-        outW = Math.round(outW * ratio);
-        outH = Math.round(outH * ratio);
+        baseH = reqH;
+        baseW = Math.round(loadedImg.naturalWidth * (reqH / loadedImg.naturalHeight));
+      } else if (baseW > 2200 || baseH > 2200) {
+        const ratio = Math.min(2200 / baseW, 2200 / baseH);
+        baseW = Math.round(baseW * ratio);
+        baseH = Math.round(baseH * ratio);
       }
+
+      let outW = baseW;
+      let outH = baseH;
 
       compressBtn.disabled = true;
       compressBtn.textContent = "Compressing...";
       statusMsg.textContent = "Optimizing quality to match your exact KB limit...";
 
       try {
-        let canvas = drawImageToCanvas(loadedImg, outW, outH, fixedBoth);
+        let canvas = drawImageToCanvas(loadedImg, outW, outH, fixedBoth, alignRatio);
         let finalBlob = await findBestQuality(canvas, mime, targetBytes);
 
-        // If flexible dimensions and still above target, step down dimensions smoothly
         if (!fixedBoth && finalBlob.size > targetBytes) {
-          let scale = 0.8;
-          for (let attempt = 0; attempt < 10; attempt++) {
-            const nextW = Math.max(80, Math.round(outW * scale));
-            const nextH = Math.max(80, Math.round(outH * scale));
-            canvas = drawImageToCanvas(loadedImg, nextW, nextH, false);
-            const testBlob = await findBestQuality(canvas, mime, targetBytes);
-            finalBlob = testBlob;
+          let scale = 0.85;
+          for (let attempt = 0; attempt < 12; attempt++) {
+            const nextW = Math.max(80, Math.round(baseW * scale));
+            const nextH = Math.max(80, Math.round(baseH * scale));
+            canvas = drawImageToCanvas(loadedImg, nextW, nextH, false, alignRatio);
+            finalBlob = await findBestQuality(canvas, mime, targetBytes);
             outW = nextW;
             outH = nextH;
             if (finalBlob.size <= targetBytes || (nextW <= 80 && nextH <= 80)) {
               break;
             }
-            scale *= 0.78;
+            scale *= 0.8;
           }
         }
 
         if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
         currentOutputUrl = URL.createObjectURL(finalBlob);
 
+        const displayKb = Math.max(1, Math.round(finalBlob.size / 1024));
         previewImg.src = currentOutputUrl;
         downloadBtn.href = currentOutputUrl;
-        downloadBtn.download = `quickkb-${Math.round(finalBlob.size / 1024)}kb.${ext}`;
+        downloadBtn.download = `quickkb-${displayKb}kb.${ext}`;
+        downloadBtn.textContent = `Download ${formatBytes(finalBlob.size)} ${ext.toUpperCase()}`;
 
         origSizeText.textContent = formatBytes(currentFile.size);
         newSizeText.textContent = formatBytes(finalBlob.size);
         dimsText.textContent = `${outW} × ${outH} px`;
 
-        const savedPct = Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100);
+        const savedPct = currentFile.size > 0
+          ? Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100)
+          : 0;
         savedText.textContent = savedPct > 0 ? `${savedPct}% smaller` : "Optimized";
 
         resultBox.classList.remove("hidden");
         statusMsg.textContent = finalBlob.size <= targetBytes
-          ? "Done! Your photo is ready to download."
+          ? `Done! Saved as ${formatBytes(finalBlob.size)} (under ${targetKB} KB).`
           : "Compressed to the smallest size possible for these fixed dimensions.";
       } catch (err) {
         statusMsg.textContent = "Something went wrong while compressing. Please try another photo.";
