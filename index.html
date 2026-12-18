@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickKB — Free Exact KB Image Compressor &amp; Passport Photo Resizer</title>
+  <meta name="description" content="Resize and compress photos to exact 20KB, 50KB, 100KB, US Visa, or Passport size online for free. 100% private — photos never leave your device." />
+  <meta property="og:title" content="QuickKB — Free Exact KB Image &amp; Visa Photo Resizer" />
+  <meta property="og:description" content="Instantly reduce image size to exact KB in your browser. Fast, free, and 100% private." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      margin-bottom: 34px;
+    }
+
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 34px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .dropzone-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .dropzone small {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 20px 0 10px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus, .field select:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 180px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat strong {
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .stat.highlight strong { color: var(--success); }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-download {
+      display: inline-block;
+      background: var(--success);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .btn-download:hover { background: #15803d; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* SEO Content & Info Sections */
+    .content-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .content-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .content-section p, .content-section li {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .content-section ol {
+      padding-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td { color: var(--muted); }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 18px 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .tool-card { padding: 16px; }
+      th, td { padding: 8px 6px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">QuickKB <span>FREE</span></a>
+      <nav class="nav-links">
+        <a href="#how-to-use">How to Use</a>
+        <a href="#sizes">Photo Sizes</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Resize Image to Exact KB Online</h1>
+      <p>Instantly compress JPG, PNG, or WebP photos to 20KB, 50KB, 100KB, Passport, or Visa size without losing clarity.</p>
+      <div class="privacy-pill">100% Private — Processed locally in your browser</div>
+    </section>
+
+    <section class="tool-card">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an image">
+        <div class="dropzone-icon">🖼️</div>
+        <strong id="dropTitle">Tap or Drag &amp; Drop Your Photo Here</strong>
+        <small id="dropSub">Supports JPG, PNG, WebP — Works offline after loading</small>
+      </div>
+
+      <div class="section-label">1. Choose a Quick Preset</div>
+      <div class="presets" id="presets">
+        <button type="button" class="preset-btn active" data-kb="50" data-w="" data-h="">50 KB (Forms)</button>
+        <button type="button" class="preset-btn" data-kb="20" data-w="" data-h="">20 KB (Sign/Small)</button>
+        <button type="button" class="preset-btn" data-kb="100" data-w="" data-h="">100 KB (Standard)</button>
+        <button type="button" class="preset-btn" data-kb="200" data-w="600" data-h="600">US Visa (600×600)</button>
+        <button type="button" class="preset-btn" data-kb="100" data-w="413" data-h="531">Passport (35×45mm)</button>
+        <button type="button" class="preset-btn" data-kb="150" data-w="1080" data-h="1080">Square DP (1080×1080)</button>
+      </div>
+
+      <div class="section-label">2. Customize Target Size (Optional)</div>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="targetKb">Target Size (KB)</label>
+          <input type="number" id="targetKb" value="50" min="5" max="5000" />
+        </div>
+        <div class="field">
+          <label for="targetW">Width (px - Optional)</label>
+          <input type="number" id="targetW" placeholder="Auto" min="50" max="4000" />
+        </div>
+        <div class="field">
+          <label for="targetH">Height (px - Optional)</label>
+          <input type="number" id="targetH" placeholder="Auto" min="50" max="4000" />
+        </div>
+        <div class="field">
+          <label for="formatSelect">Output Format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG (Most Forms)</option>
+            <option value="image/webp">WebP (Smallest Size)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="compressBtn" class="btn-primary" disabled>Compress &amp; Resize Image</button>
+        <button type="button" id="resetBtn" class="btn-secondary hidden">Choose Another Photo</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div id="resultBox" class="result-box hidden">
+        <div class="stats-row">
+          <div class="stat">
+            <span>Original Size</span>
+            <strong id="origSizeText">—</strong>
+          </div>
+          <div class="stat highlight">
+            <span>New Size</span>
+            <strong id="newSizeText">—</strong>
+          </div>
+          <div class="stat">
+            <span>Dimensions</span>
+            <strong id="dimsText">—</strong>
+          </div>
+          <div class="stat highlight">
+            <span>Reduced By</span>
+            <strong id="savedText">—</strong>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <img id="previewImg" alt="Compressed image preview" />
+          <a id="downloadBtn" class="btn-download" download="resized-photo.jpg">Download Resized Photo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-use" class="content-section">
+      <h2>How to Resize an Image to Exact KB</h2>
+      <ol>
+        <li><strong>Upload your photo:</strong> Tap the upload box above and select any JPG, PNG, or WebP image from your phone or computer.</li>
+        <li><strong>Select a preset or custom KB:</strong> Pick a one-tap option like 20KB, 50KB, US Visa, or Passport, or type your own target KB.</li>
+        <li><strong>Compress &amp; download:</strong> Click <em>Compress &amp; Resize Image</em>. Your resized photo appears instantly and is ready to download.</li>
+      </ol>
+    </section>
+
+    <section id="sizes" class="content-section">
+      <h2>Popular Online Form, Visa &amp; Passport Photo Sizes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Application Type</th>
+            <th>Recommended Size</th>
+            <th>Dimensions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>US Visa (DS-160)</td>
+            <td>Under 240 KB</td>
+            <td>600 × 600 px (2×2 in)</td>
+          </tr>
+          <tr>
+            <td>Indian Govt Exams (SSC / UPSC / PAN)</td>
+            <td>20 KB – 50 KB</td>
+            <td>3.5 × 4.5 cm</td>
+          </tr>
+          <tr>
+            <td>UK / Schengen / Global Passport</td>
+            <td>50 KB – 200 KB</td>
+            <td>413 × 531 px (35×45 mm)</td>
+          </tr>
+          <tr>
+            <td>Digital Signature Upload</td>
+            <td>10 KB – 20 KB</td>
+            <td>Auto / Wide aspect</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq" class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Are my photos uploaded to any server?</summary>
+        <p>No. QuickKB runs 100% inside your own web browser using HTML5 Canvas technology. Your images never leave your phone or computer.</p>
+      </details>
+      <details>
+        <summary>Can I compress a 5 MB phone photo down to 20 KB or 50 KB?</summary>
+        <p>Yes. Our smart compression engine automatically balances image quality and resolution to bring large smartphone photos neatly under your exact KB limit.</p>
+      </details>
+      <details>
+        <summary>Will my Passport or Visa photo look stretched?</summary>
+        <p>No. When you set both width and height (such as 600×600 for a US Visa), QuickKB uses automatic center-cropping so your photo keeps its natural proportions.</p>
+      </details>
+      <details>
+        <summary>Is QuickKB free to use on mobile and desktop?</summary>
+        <p>Yes, it is completely free with no watermarks, no daily limits, and no account sign-up required.</p>
+      </details>
+    </section>
+
+    <section id="privacy" class="content-section">
+      <h2>Privacy Policy &amp; About QuickKB</h2>
+      <p>QuickKB is a free online utility built to help students, job applicants, and travelers prepare photos for online portals quickly and safely. Because all image processing happens locally on your device, we do not store, view, or share any files you select.</p>
+      <p>For feedback or support inquiries, you can reach the site administrator via the contact email listed on your domain.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#how-to-use">How to Use</a>
+      <a href="#sizes">Photo Sizes</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <p>&copy; <span id="year"></span> QuickKB. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const dropTitle = document.getElementById("dropTitle");
+    const dropSub = document.getElementById("dropSub");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+    const targetKbInput = document.getElementById("targetKb");
+    const targetWInput = document.getElementById("targetW");
+    const targetHInput = document.getElementById("targetH");
+    const formatSelect = document.getElementById("formatSelect");
+    const compressBtn = document.getElementById("compressBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultBox = document.getElementById("resultBox");
+    const origSizeText = document.getElementById("origSizeText");
+    const newSizeText = document.getElementById("newSizeText");
+    const dimsText = document.getElementById("dimsText");
+    const savedText = document.getElementById("savedText");
+    const previewImg = document.getElementById("previewImg");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let currentFile = null;
+    let loadedImg = null;
+    let currentOutputUrl = null;
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      const kb = bytes / 1024;
+      if (kb < 1024) return kb.toFixed(1) + " KB";
+      return (kb / 1024).toFixed(2) + " MB";
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("dragover");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        handleFile(fileInput.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      if (!file.type.startsWith("image/")) {
+        statusMsg.textContent = "Please select a valid JPG, PNG, or WebP image.";
+        return;
+      }
+      currentFile = file;
+      const tempUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        URL.revokeObjectURL(tempUrl);
+        dropTitle.textContent = file.name;
+        dropSub.textContent = `Original: ${formatBytes(file.size)} (${img.naturalWidth} × ${img.naturalHeight} px)`;
+        compressBtn.disabled = false;
+        resetBtn.classList.remove("hidden");
+        statusMsg.textContent = "Photo loaded! Choose a target size and tap Compress.";
+        resultBox.classList.add("hidden");
+      };
+      img.onerror = () => {
+        statusMsg.textContent = "Could not load this image. Please try another photo.";
+      };
+      img.src = tempUrl;
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        targetKbInput.value = btn.dataset.kb;
+        targetWInput.value = btn.dataset.w;
+        targetHInput.value = btn.dataset.h;
+      });
+    });
+
+    [targetKbInput, targetWInput, targetHInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        presetButtons.forEach((b) => b.classList.remove("active"));
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      currentFile = null;
+      loadedImg = null;
+      fileInput.value = "";
+      dropTitle.textContent = "Tap or Drag & Drop Your Photo Here";
+      dropSub.textContent = "Supports JPG, PNG, WebP — Works offline after loading";
+      compressBtn.disabled = true;
+      resetBtn.classList.add("hidden");
+      resultBox.classList.add("hidden");
+      statusMsg.textContent = "";
+    });
+
+    function drawImageToCanvas(img, width, height, coverCrop) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(width));
+      canvas.height = Math.max(1, Math.round(height));
+      const ctx = canvas.getContext("2d");
+
+      // White background prevents transparent PNGs from turning black in JPEG
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (coverCrop) {
+        const srcRatio = img.naturalWidth / img.naturalHeight;
+        const dstRatio = canvas.width / canvas.height;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+
+        if (srcRatio > dstRatio) {
+          sw = img.naturalHeight * dstRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / dstRatio;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+      return canvas;
+    }
+
+    function canvasToBlob(canvas, mime, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), mime, quality);
+      });
+    }
+
+    async function findBestQuality(canvas, mime, targetBytes) {
+      let highBlob = await canvasToBlob(canvas, mime, 0.94);
+      if (highBlob.size <= targetBytes) return highBlob;
+
+      let low = 0.08;
+      let high = 0.94;
+      let bestBlob = await canvasToBlob(canvas, mime, low);
+
+      if (bestBlob.size > targetBytes) {
+        return bestBlob;
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const blob = await canvasToBlob(canvas, mime, mid);
+        if (blob.size <= targetBytes) {
+          bestBlob = blob;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      return bestBlob;
+    }
+
+    compressBtn.addEventListener("click", async () => {
+      if (!loadedImg || !currentFile) return;
+
+      const targetKB = Math.max(5, Math.min(5000, Number(targetKbInput.value) || 50));
+      const targetBytes = targetKB * 1024;
+      const mime = formatSelect.value;
+      const ext = mime === "image/webp" ? "webp" : "jpg";
+
+      const reqW = Number(targetWInput.value) || 0;
+      const reqH = Number(targetHInput.value) || 0;
+      const fixedBoth = reqW > 0 && reqH > 0;
+
+      let outW = loadedImg.naturalWidth;
+      let outH = loadedImg.naturalHeight;
+
+      if (fixedBoth) {
+        outW = reqW;
+        outH = reqH;
+      } else if (reqW > 0) {
+        outW = reqW;
+        outH = Math.round(loadedImg.naturalHeight * (reqW / loadedImg.naturalWidth));
+      } else if (reqH > 0) {
+        outH = reqH;
+        outW = Math.round(loadedImg.naturalWidth * (reqH / loadedImg.naturalHeight));
+      } else if (outW > 2200 || outH > 2200) {
+        const ratio = Math.min(2200 / outW, 2200 / outH);
+        outW = Math.round(outW * ratio);
+        outH = Math.round(outH * ratio);
+      }
+
+      compressBtn.disabled = true;
+      compressBtn.textContent = "Compressing...";
+      statusMsg.textContent = "Optimizing quality to match your exact KB limit...";
+
+      try {
+        let canvas = drawImageToCanvas(loadedImg, outW, outH, fixedBoth);
+        let finalBlob = await findBestQuality(canvas, mime, targetBytes);
+
+        // If flexible dimensions and still above target, step down dimensions smoothly
+        if (!fixedBoth && finalBlob.size > targetBytes) {
+          let scale = 0.8;
+          for (let attempt = 0; attempt < 10; attempt++) {
+            const nextW = Math.max(80, Math.round(outW * scale));
+            const nextH = Math.max(80, Math.round(outH * scale));
+            canvas = drawImageToCanvas(loadedImg, nextW, nextH, false);
+            const testBlob = await findBestQuality(canvas, mime, targetBytes);
+            finalBlob = testBlob;
+            outW = nextW;
+            outH = nextH;
+            if (finalBlob.size <= targetBytes || (nextW <= 80 && nextH <= 80)) {
+              break;
+            }
+            scale *= 0.78;
+          }
+        }
+
+        if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
+        currentOutputUrl = URL.createObjectURL(finalBlob);
+
+        previewImg.src = currentOutputUrl;
+        downloadBtn.href = currentOutputUrl;
+        downloadBtn.download = `quickkb-${Math.round(finalBlob.size / 1024)}kb.${ext}`;
+
+        origSizeText.textContent = formatBytes(currentFile.size);
+        newSizeText.textContent = formatBytes(finalBlob.size);
+        dimsText.textContent = `${outW} × ${outH} px`;
+
+        const savedPct = Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100);
+        savedText.textContent = savedPct > 0 ? `${savedPct}% smaller` : "Optimized";
+
+        resultBox.classList.remove("hidden");
+        statusMsg.textContent = finalBlob.size <= targetBytes
+          ? "Done! Your photo is ready to download."
+          : "Compressed to the smallest size possible for these fixed dimensions.";
+      } catch (err) {
+        statusMsg.textContent = "Something went wrong while compressing. Please try another photo.";
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.textContent = "Compress & Resize Image";
+      }
+    });
+  </script>
+</body>
+</html>
