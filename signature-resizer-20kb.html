@@ -99,4 +99,1103 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, #f3e8ff 0%, rgba(243, 232, 255, 0) 42%),
+        radial-gradient(circle at 88% 2%, #e0e7ff 0%, rgba(224, 231, 255, 0) 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .breadcrumb {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-icon-pill {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 15px;
+      background: #f3e8ff;
+      border: 1px solid #e9d5ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.12);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.18;
+      margin-bottom: 10px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero h1 .grad-text {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 26px;
+    }
+
+    .dropzone {
+      border: 2px dashed #d8b4fe;
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: linear-gradient(180deg, #fcfaff 0%, #f7f9ff 100%);
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #f5f3ff 0%, #eff6ff 100%);
+      transform: translateY(-1px);
+    }
+
+    .upload-badge {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f3e8ff 0%, #dbeafe 100%);
+      border: 1px solid #e9d5ff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .dropzone:hover .upload-badge { transform: translateY(-3px) scale(1.03); }
+    .dropzone strong { display: block; font-size: 1.06rem; margin-bottom: 4px; color: var(--text); }
+    .dropzone small { color: var(--muted); font-size: 0.88rem; }
+    .hidden { display: none !important; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin: 22px 0 10px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: #c4b5fd;
+      background: #f5f3ff;
+      color: var(--violet-dark);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.24);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #ede9fe;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 180px;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.22);
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .result-box {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat strong { font-size: 1.12rem; color: var(--text); }
+    .stat.highlight { background: #ecfdf5; border-color: #a7f3d0; }
+    .stat.highlight strong { color: var(--success); }
+
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-download {
+      display: inline-block;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-download:hover { transform: translateY(-1px); }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .content-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .content-section h2 { font-size: 1.26rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .content-section p, .content-section li { color: var(--muted); font-size: 0.96rem; margin-bottom: 8px; }
+    .content-section ol, .content-section ul { padding-left: 20px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    td { color: var(--muted); }
+    td a, p a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    td a:hover, p a:hover { text-decoration: underline; }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+      transition: all 0.16s ease;
+    }
+
+    details[open] {
+      background: #fff;
+      border-color: #d8b4fe;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.05);
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f5f3ff;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+      background: #ede9fe;
+    }
+
+    details p { margin-top: 10px; margin-bottom: 0; font-size: 0.94rem; }
+
+    .note-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #4c1d95;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 18px 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .tool-card, .content-section { padding: 18px; }
+      th, td { padding: 8px 6px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <circle cx="8.5" cy="10" r="1.5" fill="currentColor" stroke="none"/>
+            <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17"/>
+          </svg>
+        </span>
+        QuickKB
+        <span class="brand-pill">FREE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/resize-image-to-20kb.html">20KB</a>
+        <a href="/signature-resizer-20kb.html" class="active">Signature</a>
+        <a href="/compress-image-to-50kb.html">50KB</a>
+        <a href="/compress-image-to-100kb.html">100KB</a>
+        <a href="/passport-photo-resizer.html">Passport</a>
+        <a href="/us-visa-photo-resizer.html">US Visa</a>
+        <a href="/about.html">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Signature Resizer (20KB)</div>
+
+    <section class="hero">
+      <div class="hero-icon-pill" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <h1>Signature Resizer <span class="grad-text">(20KB)</span></h1>
+      <p>Fit your scanned or phone-camera signature neatly into 140×60 px or 300×100 px under 10–20 KB—with optional paper whitening so ink looks clean and readable.</p>
+      <div class="privacy-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+        Private by design — Processed locally in your browser
+      </div>
+    </section>
+
+    <section class="tool-card">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a signature image">
+        <div class="upload-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
+        <strong id="dropTitle">Tap or Drag &amp; Drop Your Signature Photo Here</strong>
+        <small id="dropSub">Supports JPG, PNG, WebP — Plain white unruled paper works best</small>
+      </div>
+
+      <div class="section-label">1. Choose a Signature Preset</div>
+      <div class="presets" id="presets">
+        <button type="button" class="preset-btn active" data-kb="20" data-w="140" data-h="60">140×60 px (20 KB)</button>
+        <button type="button" class="preset-btn" data-kb="10" data-w="140" data-h="60">140×60 px (10 KB)</button>
+        <button type="button" class="preset-btn" data-kb="20" data-w="300" data-h="100">300×100 px (20 KB)</button>
+        <button type="button" class="preset-btn" data-kb="20" data-w="200" data-h="80">200×80 px (20 KB)</button>
+        <button type="button" class="preset-btn" data-kb="20" data-w="" data-h="">Auto Ratio (20 KB)</button>
+      </div>
+
+      <div class="section-label">2. Size &amp; Background Cleaning</div>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="targetKb">Target Size (KB)</label>
+          <input type="number" id="targetKb" value="20" min="5" max="5000" />
+        </div>
+        <div class="field">
+          <label for="targetW">Width (px - Optional)</label>
+          <input type="number" id="targetW" value="140" placeholder="Auto" min="40" max="4000" />
+        </div>
+        <div class="field">
+          <label for="targetH">Height (px - Optional)</label>
+          <input type="number" id="targetH" value="60" placeholder="Auto" min="20" max="4000" />
+        </div>
+        <div class="field">
+          <label for="whitenMode">Paper Whitening</label>
+          <select id="whitenMode">
+            <option value="off">Off (Original Look)</option>
+            <option value="soft" selected>Light Clean (Keep Ink Color)</option>
+            <option value="bw">Crisp B&amp;W (Black Ink)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fitMode">Fit Mode (for fixed px)</label>
+          <select id="fitMode">
+            <option value="contain" selected>Fit Whole (White Padding)</option>
+            <option value="cover">Fill &amp; Crop Center</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="formatSelect">Output Format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG (Most Portals)</option>
+            <option value="image/webp">WebP (Smallest Size)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="compressBtn" class="btn-primary" disabled>Resize &amp; Clean Signature</button>
+        <button type="button" id="resetBtn" class="btn-secondary hidden">Choose Another Image</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div id="resultBox" class="result-box hidden">
+        <div class="stats-row">
+          <div class="stat"><span>Original Size</span><strong id="origSizeText">—</strong></div>
+          <div class="stat highlight"><span>New Size</span><strong id="newSizeText">—</strong></div>
+          <div class="stat"><span>Dimensions</span><strong id="dimsText">—</strong></div>
+          <div class="stat highlight"><span>Reduced By</span><strong id="savedText">—</strong></div>
+        </div>
+        <div class="preview-wrap">
+          <img id="previewImg" alt="Resized signature preview" />
+          <a id="downloadBtn" class="btn-download" download="quickkb-signature.jpg">Download Signature</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-use" class="content-section">
+      <h2>How to Resize a Signature to 10–20 KB</h2>
+      <ol>
+        <li><strong>Capture on plain white paper:</strong> Sign with a black or dark blue pen on unruled white paper, take a straight-on photo in bright light, and crop out extra empty table/desk edges.</li>
+        <li><strong>Select your portal preset:</strong> Choose <em>140×60 px</em>, <em>300×100 px</em>, <em>200×80 px</em>, or leave width/height empty with <em>Auto Ratio</em>.</li>
+        <li><strong>Clean &amp; download:</strong> Keep <em>Light Clean</em> enabled to brighten dim paper (or switch to <em>Crisp B&amp;W</em> for black ink), click <em>Resize &amp; Clean Signature</em>, preview the result, and download.</li>
+      </ol>
+      <div class="note-box">
+        <strong>Always verify portal guidelines:</strong> Exam, job, and banking portals vary in exact pixel ratios, ink colors (black vs. blue), and KB limits from year to year. Confirm your application instructions before final submission.
+      </div>
+    </section>
+
+    <section id="dimensions" class="content-section">
+      <h2>Typical Online Form Signature Sizes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Common Form Type</th>
+              <th>Typical Dimensions</th>
+              <th>Typical KB Limit</th>
+              <th>Recommended Mode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Banking / Competitive Exam Style</td>
+              <td>140 × 60 px</td>
+              <td>10 KB – 20 KB</td>
+              <td>Fit Whole + Light Clean</td>
+            </tr>
+            <tr>
+              <td>Recruitment / Wide Signature Box</td>
+              <td>300 × 100 px</td>
+              <td>10 KB – 20 KB</td>
+              <td>Fit Whole + Light Clean</td>
+            </tr>
+            <tr>
+              <td>Standard Application Portal</td>
+              <td>200 × 80 px</td>
+              <td>10 KB – 30 KB</td>
+              <td>Fit Whole + Crisp B&amp;W</td>
+            </tr>
+            <tr>
+              <td>Flexible KB-Only Upload</td>
+              <td>Auto Ratio</td>
+              <td>Under 20 KB</td>
+              <td>Auto Ratio + Light Clean</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 12px;">Need to resize your form photo too? Switch to our <a href="/resize-image-to-20kb.html">20KB Photo Tool</a>, <a href="/compress-image-to-50kb.html">50KB Tool</a>, <a href="/compress-image-to-100kb.html">100KB Tool</a>, or <a href="/passport-photo-resizer.html">Passport Photo Resizer</a>.</p>
+    </section>
+
+    <section id="tips" class="content-section">
+      <h2>Quick Tips for Crisp, Acceptable Signatures</h2>
+      <ul>
+        <li><strong>Crop tightly before uploading:</strong> If your signature fills only a tiny middle strip of a tall phone photo, shrinking to 140×60 px will make the ink look tiny. Cropping close to the ink first keeps strokes sharp.</li>
+        <li><strong>Avoid ruled notebook lines:</strong> Plain white paper prevents faint notebook lines from turning dark when using <em>Crisp B&amp;W</em> mode.</li>
+        <li><strong>Keep Fit Whole on:</strong> Using <em>Fit Whole (White Padding)</em> prevents the start or tail of your signature from getting accidentally chopped off.</li>
+        <li><strong>Decimal-safe KB target:</strong> QuickKB targets 1 KB = 1,000 bytes (the stricter decimal rule) so your file typically passes both 1,000-byte and 1,024-byte portal validators.</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>What is the standard signature size for online exams?</summary>
+        <p>Online application portals typically ask for dimensions like 140×60 px or 300×100 px with a file size between 10 KB and 20 KB. Always confirm the exact requirements in your official application notice before uploading.</p>
+      </details>
+      <details>
+        <summary>Will my signature get cut off when resized to 140×60 px?</summary>
+        <p>No. By default, QuickKB uses Fit Whole Signature mode with subtle white padding so the start and end of your signature stay completely intact without stretching.</p>
+      </details>
+      <details>
+        <summary>How does Paper Whitening work?</summary>
+        <p>Paper Whitening gently brightens greyish or dull phone-photo backgrounds toward pure white while keeping your pen strokes dark and readable. Use Keep Ink Color for blue pens, or Crisp B&amp;W for black-and-white scans.</p>
+      </details>
+      <details>
+        <summary>Are my signatures uploaded to any server?</summary>
+        <p>No. Everything runs locally inside your web browser using HTML5 Canvas. Your signature remains on your device.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/resize-image-to-20kb.html">20KB Photo</a>
+      <a href="/signature-resizer-20kb.html">Signature</a>
+      <a href="/compress-image-to-50kb.html">50KB Tool</a>
+      <a href="/compress-image-to-100kb.html">100KB Tool</a>
+      <a href="/passport-photo-resizer.html">Passport</a>
+      <a href="/us-visa-photo-resizer.html">US Visa</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+    <p>&copy; <span id="year"></span> QuickKB &bull; Free, fast &amp; private browser-based image resizer.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const dropTitle = document.getElementById("dropTitle");
+    const dropSub = document.getElementById("dropSub");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+    const targetKbInput = document.getElementById("targetKb");
+    const targetWInput = document.getElementById("targetW");
+    const targetHInput = document.getElementById("targetH");
+    const whitenModeSelect = document.getElementById("whitenMode");
+    const fitModeSelect = document.getElementById("fitMode");
+    const formatSelect = document.getElementById("formatSelect");
+    const compressBtn = document.getElementById("compressBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const resultBox = document.getElementById("resultBox");
+    const origSizeText = document.getElementById("origSizeText");
+    const newSizeText = document.getElementById("newSizeText");
+    const dimsText = document.getElementById("dimsText");
+    const savedText = document.getElementById("savedText");
+    const previewImg = document.getElementById("previewImg");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    let currentFile = null;
+    let loadedImg = null;
+    let currentOutputUrl = null;
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      const kb = bytes / 1024;
+      return kb < 1024 ? kb.toFixed(1) + " KB" : (kb / 1024).toFixed(2) + " MB";
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("dragover");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        handleFile(fileInput.files[0]);
+      }
+    });
+
+    function handleFile(file) {
+      if (!file.type.startsWith("image/")) {
+        statusMsg.textContent = "Please select a valid JPG, PNG, or WebP signature image.";
+        return;
+      }
+      currentFile = file;
+      const tempUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        URL.revokeObjectURL(tempUrl);
+        dropTitle.textContent = file.name;
+        dropSub.textContent = `Original: ${formatBytes(file.size)} (${img.naturalWidth} × ${img.naturalHeight} px)`;
+        compressBtn.disabled = false;
+        resetBtn.classList.remove("hidden");
+        statusMsg.textContent = "Signature loaded! Choose a preset and tap Resize & Clean.";
+        resultBox.classList.add("hidden");
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(tempUrl);
+        statusMsg.textContent = "Could not load this image. Please try another photo.";
+      };
+      img.src = tempUrl;
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        targetKbInput.value = btn.dataset.kb;
+        targetWInput.value = btn.dataset.w;
+        targetHInput.value = btn.dataset.h;
+      });
+    });
+
+    [targetKbInput, targetWInput, targetHInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        presetButtons.forEach((b) => b.classList.remove("active"));
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (currentOutputUrl) {
+        URL.revokeObjectURL(currentOutputUrl);
+        currentOutputUrl = null;
+      }
+      currentFile = null;
+      loadedImg = null;
+      fileInput.value = "";
+      dropTitle.textContent = "Tap or Drag & Drop Your Signature Photo Here";
+      dropSub.textContent = "Supports JPG, PNG, WebP — Plain white unruled paper works best";
+      compressBtn.disabled = true;
+      resetBtn.classList.add("hidden");
+      resultBox.classList.add("hidden");
+      statusMsg.textContent = "";
+    });
+
+    function applyPaperWhitening(canvas, mode) {
+      if (mode === "off") return;
+      try {
+        const ctx = canvas.getContext("2d");
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const y = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          if (mode === "soft") {
+            if (y > 165) {
+              const t = Math.min(1, (y - 165) / 38);
+              data[i] = Math.round(r + (255 - r) * t);
+              data[i + 1] = Math.round(g + (255 - g) * t);
+              data[i + 2] = Math.round(b + (255 - b) * t);
+            } else {
+              data[i] = Math.round(r * 0.85);
+              data[i + 1] = Math.round(g * 0.85);
+              data[i + 2] = Math.round(b * 0.85);
+            }
+          } else if (mode === "bw") {
+            let v;
+            if (y <= 95) v = 0;
+            else if (y >= 165) v = 255;
+            else v = Math.round(((y - 95) / 70) * 255);
+            data[i] = v;
+            data[i + 1] = v;
+            data[i + 2] = v;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {
+        // Proceed without whitening if pixel access is unavailable
+      }
+    }
+
+    function drawSignatureToCanvas(img, width, height, fixedBoth, fitMode, whitenMode) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(width));
+      canvas.height = Math.max(1, Math.round(height));
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (fixedBoth && fitMode === "contain") {
+        const scale = Math.min(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = (canvas.width - dw) / 2;
+        const dy = (canvas.height - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      } else if (fixedBoth && fitMode === "cover") {
+        const srcRatio = img.naturalWidth / img.naturalHeight;
+        const dstRatio = canvas.width / canvas.height;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+
+        if (srcRatio > dstRatio) {
+          sw = img.naturalHeight * dstRatio;
+          sx = (img.naturalWidth - sw) * 0.5;
+        } else {
+          sh = img.naturalWidth / dstRatio;
+          sy = (img.naturalHeight - sh) * 0.5;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+
+      applyPaperWhitening(canvas, whitenMode);
+      return canvas;
+    }
+
+    function canvasToBlob(canvas, mime, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Compression failed"));
+        }, mime, quality);
+      });
+    }
+
+    async function findBestQuality(canvas, mime, targetBytes) {
+      const highBlob = await canvasToBlob(canvas, mime, 0.94);
+      if (highBlob.size <= targetBytes) return highBlob;
+
+      let low = 0.08;
+      let high = 0.94;
+      let bestBlob = await canvasToBlob(canvas, mime, low);
+
+      if (bestBlob.size > targetBytes) return bestBlob;
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const blob = await canvasToBlob(canvas, mime, mid);
+        if (blob.size <= targetBytes) {
+          bestBlob = blob;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      return bestBlob;
+    }
+
+    compressBtn.addEventListener("click", async () => {
+      if (!loadedImg || !currentFile) return;
+
+      const targetKB = Math.max(5, Math.min(5000, Number(targetKbInput.value) || 20));
+      const targetBytes = Math.max(4000, Math.floor(targetKB * 1000));
+      const mime = formatSelect.value;
+      const ext = mime === "image/webp" ? "webp" : "jpg";
+      const whitenMode = whitenModeSelect.value;
+      const fitMode = fitModeSelect.value;
+
+      const rawW = Number(targetWInput.value);
+      const rawH = Number(targetHInput.value);
+      const reqW = Number.isFinite(rawW) && rawW > 0 ? Math.min(4000, Math.round(rawW)) : 0;
+      const reqH = Number.isFinite(rawH) && rawH > 0 ? Math.min(4000, Math.round(rawH)) : 0;
+      const fixedBoth = reqW > 0 && reqH > 0;
+
+      let baseW = loadedImg.naturalWidth;
+      let baseH = loadedImg.naturalHeight;
+
+      if (fixedBoth) {
+        baseW = reqW;
+        baseH = reqH;
+      } else if (reqW > 0) {
+        baseW = reqW;
+        baseH = Math.max(20, Math.round(loadedImg.naturalHeight * (reqW / loadedImg.naturalWidth)));
+      } else if (reqH > 0) {
+        baseH = reqH;
+        baseW = Math.max(40, Math.round(loadedImg.naturalWidth * (reqH / loadedImg.naturalHeight)));
+      } else if (baseW > 1200 || baseH > 1200) {
+        const ratio = Math.min(1200 / baseW, 1200 / baseH);
+        baseW = Math.round(baseW * ratio);
+        baseH = Math.round(baseH * ratio);
+      }
+
+      let outW = baseW;
+      let outH = baseH;
+
+      compressBtn.disabled = true;
+      compressBtn.textContent = "Processing...";
+      statusMsg.textContent = "Cleaning background & optimizing signature size...";
+
+      try {
+        let canvas = drawSignatureToCanvas(loadedImg, outW, outH, fixedBoth, fitMode, whitenMode);
+        let finalBlob = await findBestQuality(canvas, mime, targetBytes);
+
+        if (!fixedBoth && finalBlob.size > targetBytes) {
+          let scale = 0.85;
+          for (let attempt = 0; attempt < 12; attempt++) {
+            const nextW = Math.max(80, Math.round(baseW * scale));
+            const nextH = Math.max(30, Math.round(baseH * scale));
+            canvas = drawSignatureToCanvas(loadedImg, nextW, nextH, false, fitMode, whitenMode);
+            finalBlob = await findBestQuality(canvas, mime, targetBytes);
+            outW = nextW;
+            outH = nextH;
+            if (finalBlob.size <= targetBytes || (nextW <= 80 && nextH <= 30)) {
+              break;
+            }
+            scale *= 0.8;
+          }
+        }
+
+        if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
+        currentOutputUrl = URL.createObjectURL(finalBlob);
+
+        const displayKb = Math.max(1, Math.round(finalBlob.size / 1024));
+        previewImg.src = currentOutputUrl;
+        downloadBtn.href = currentOutputUrl;
+        downloadBtn.download = `quickkb-signature-${outW}x${outH}-${displayKb}kb.${ext}`;
+        downloadBtn.textContent = `Download ${formatBytes(finalBlob.size)} ${ext.toUpperCase()}`;
+
+        origSizeText.textContent = formatBytes(currentFile.size);
+        newSizeText.textContent = formatBytes(finalBlob.size);
+        dimsText.textContent = `${outW} × ${outH} px`;
+
+        const savedPct = currentFile.size > 0
+          ? Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100)
+          : 0;
+        savedText.textContent = savedPct > 0 ? `${savedPct}% smaller` : "Optimized";
+
+        resultBox.classList.remove("hidden");
+        statusMsg.textContent = finalBlob.size <= targetBytes
+          ? `Done! Saved as ${outW}×${outH} px, ${formatBytes(finalBlob.size)} (under ${targetKB} KB).`
+          : "Compressed to the smallest size possible for these fixed dimensions.";
+      } catch (err) {
+        statusMsg.textContent = "Something went wrong while processing. Please try another image.";
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.textContent = "Resize & Clean Signature";
+      }
+    });
+  </script>
+</body>
+</html>
