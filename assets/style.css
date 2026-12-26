@@ -925,51 +925,67 @@ details.faq-item[open] summary::after { transform: rotate(45deg); }
 .article-card h2:first-child { margin-top: 0; }
 .article-card p, .article-card li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
 .article-card ul, .article-card ol { padding-left: 20px; display: grid; gap: 7px; }
-/* Mobile overflow & 2-column stacking fix */
-html,
-body,
-main,
-section,
-article {
+/* Mobile exact layout & overflow lock */
+html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (max-width: 900px) {
-  .workspace,
+  header,
+  .site-header,
+  .topbar,
+  .nav-wrap {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  .header-nav,
+  .nav-links,
+  .tool-pills,
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 6px;
+  }
+
   .tool-grid,
   .workspace-grid,
+  .tool-workspace,
   .grid-2,
-  .main-grid,
-  .editor-grid,
-  .converter-layout {
+  .main-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 16px;
+    gap: 14px;
+    width: 100%;
   }
 
-  .workspace > *,
   .tool-grid > *,
   .workspace-grid > *,
+  .tool-workspace > *,
   .grid-2 > *,
-  .main-grid > * {
-    min-width: 0;
-    max-width: 100%;
+  .main-grid > *,
+  .tool-panel,
+  .preview-panel,
+  .article-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
   }
 
-  .preview-box,
-  .canvas-wrap,
-  canvas,
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  table {
+  table.qk-table,
+  table.qk-table tbody,
+  table.qk-table tr,
+  table.qk-table td {
     display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  table.qk-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 }
