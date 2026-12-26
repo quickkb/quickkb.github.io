@@ -2,47 +2,97 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://quickkb.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://quickkb.github.io/resize-image-to-20kb.html</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://quickkb.github.io/signature-resizer-20kb.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://quickkb.github.io/compress-image-to-50kb.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://quickkb.github.io/compress-image-to-100kb.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quickkb.github.io/us-visa-photo-resizer.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://quickkb.github.io/compress-image-to-200kb.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/signature-resizer-20kb.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/pan-card-photo-resizer.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/exam-photo-resizer.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/name-date-on-photo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/photo-checker.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://quickkb.github.io/passport-photo-resizer.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quickkb.github.io/about.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://quickkb.github.io/us-visa-photo-resizer.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quickkb.github.io/privacy.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://quickkb.github.io/international-visa-photo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quickkb.github.io/contact.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://quickkb.github.io/passport-photo-sheet-maker.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/format-converter.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://quickkb.github.io/photo-ka-size-kam-kaise-kare.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    </url>
-
-  </urlset>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://quickkb.github.io/contact.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+</urlset>

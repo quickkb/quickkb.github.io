@@ -1,1177 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://quickkb.github.io/us-visa-photo-resizer.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='14' y='18' width='36' height='28' rx='7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='25' cy='28' r='3.5' fill='%23fff'/%3E%3Cpath d='M18 42l9-9 6 6 5-5 8 8' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
- <title>US Visa Photo Tool (600×600 px) — DS-160 &amp; DV Lottery | QuickKB</title>
-<meta name="description" content="Free US visa, DS-160 &amp; Green Card DV Lottery photo tool, no signup. Crop to 600×600 or 1200×1200 px square JPEG under 240KB with eye-zone guide in your browser." />
-
-  <meta property="og:title" content="US Visa Photo Resizer — 600×600 px JPEG Under 240 KB | QuickKB" />
-  <meta property="og:description" content="Crop portraits to 1:1 square JPEG (600×600 to 1200×1200 px) under 240 KB for US Visa forms right inside your browser—private and free." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://quickkb.github.io/us-visa-photo-resizer.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="US Visa Photo Resizer — QuickKB" />
-  <meta name="twitter:description" content="Resize US Visa photos to square 600×600 px JPEG under 240 KB locally in your browser with face framing." />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "QuickKB US Visa Photo Resizer",
-        "url": "https://quickkb.github.io/us-visa-photo-resizer.html",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
-        "description": "Free browser-based US Visa digital photo resizer supporting 1:1 square JPEG dimensions from 600×600 px to 1200×1200 px, file size at or under 240 KB, face framing, and an optional eye-zone preview overlay using HTML5 Canvas.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://quickkb.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "US Visa Photo Resizer", "item": "https://quickkb.github.io/us-visa-photo-resizer.html" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What are the digital photo size requirements for a US Visa?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Digital US Visa images require a 1:1 square aspect ratio from 600×600 pixels (minimum) to 1200×1200 pixels (maximum), in color JPEG (.jpg) format, with a file size of 240 KB or less. Note that Diversity Visa (DV) Program online entries specify 600×600 pixels."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are eyeglasses allowed in US Visa photos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Eyeglasses are generally not permitted in new US Visa photos, except in rare documented medical cases (such as recent eye surgery) accompanied by a signed statement from a medical professional."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will the eye-zone guide lines appear in my downloaded photo?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The dashed guide overlay is strictly a visual preview aid inside your browser and is never saved into your downloaded JPEG file."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my visa photos uploaded to any server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All resizing, cropping, and JPEG compression run locally inside your browser using HTML5 Canvas. Your photos stay on your device."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e5ebf3;
-      --primary: #2563eb;
-      --accent: #7c3aed;
-      --indigo: #4338ca;
-      --success: #15803d;
-      --success-bg: #ecfdf5;
-      --radius: 20px;
-      --shadow-card: 0 12px 32px rgba(67, 56, 202, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, #e0e7ff 0%, rgba(224, 231, 255, 0) 42%),
-        radial-gradient(circle at 88% 2%, #dbeafe 0%, rgba(219, 234, 254, 0) 38%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    header {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .nav {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
-      flex-shrink: 0;
-    }
-
-    .brand-pill {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 4px;
-      font-size: 0.88rem;
-      white-space: nowrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      transition: all 0.16s ease;
-    }
-
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--indigo);
-      background: #e0e7ff;
-    }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 18px 56px;
-    }
-
-    .breadcrumb {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .breadcrumb a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .hero-icon-pill {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 12px;
-      border-radius: 15px;
-      background: #e0e7ff;
-      border: 1px solid #c7d2fe;
-      color: var(--indigo);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.12);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
-      line-height: 1.18;
-      margin-bottom: 10px;
-      letter-spacing: -0.025em;
-    }
-
-    .hero h1 .grad-text {
-      background: linear-gradient(135deg, var(--indigo), var(--primary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 670px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    .privacy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 14px;
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #a7f3d0;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
-    }
-
-    .tool-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 26px;
-    }
-
-    .dropzone {
-      border: 2px dashed #c7d2fe;
-      border-radius: 16px;
-      padding: 36px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: linear-gradient(180deg, #f8faff 0%, #f1f5ff 100%);
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      border-color: var(--indigo);
-      background: linear-gradient(180deg, #eef2ff 0%, #eff6ff 100%);
-      transform: translateY(-1px);
-    }
-
-    .upload-badge {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 14px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
-      border: 1px solid #c7d2fe;
-      color: var(--indigo);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.12);
-      transition: transform 0.2s ease;
-    }
-
-    .dropzone:hover .upload-badge { transform: translateY(-3px) scale(1.03); }
-    .dropzone strong { display: block; font-size: 1.06rem; margin-bottom: 4px; color: var(--text); }
-    .dropzone small { color: var(--muted); font-size: 0.88rem; }
-    .hidden { display: none !important; }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #64748b;
-      margin: 22px 0 10px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: #a5b4fc;
-      background: #eef2ff;
-      color: var(--indigo);
-      transform: translateY(-1px);
-    }
-
-    .preset-btn.active {
-      background: linear-gradient(135deg, var(--indigo), var(--primary));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.24);
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.94rem;
-      background: #f8fafc;
-      color: var(--text);
-      transition: all 0.15s ease;
-    }
-
-    .field input:focus, .field select:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 3px #e0e7ff;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--indigo), var(--primary));
-      color: #fff;
-      border: none;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex: 1;
-      min-width: 180px;
-      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.22);
-      transition: all 0.16s ease;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(67, 56, 202, 0.28);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-secondary:hover { background: #e2e8f0; }
-
-    .result-box {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .stat strong { font-size: 1.12rem; color: var(--text); }
-    .stat.highlight { background: #ecfdf5; border-color: #a7f3d0; }
-    .stat.highlight strong { color: var(--success); }
-
-    .preview-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .preview-stage {
-      position: relative;
-      display: inline-block;
-      line-height: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09);
-    }
-
-    .preview-stage img {
-      display: block;
-      max-width: 100%;
-      max-height: 300px;
-      width: auto;
-      height: auto;
-    }
-
-    .guide-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .guide-eye-band {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 31%;
-      height: 13%;
-      border-top: 1.5px dashed rgba(67, 56, 202, 0.85);
-      border-bottom: 1.5px dashed rgba(67, 56, 202, 0.85);
-      background: rgba(99, 102, 241, 0.14);
-    }
-
-    .guide-center-line {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      border-left: 1px dashed rgba(67, 56, 202, 0.55);
-    }
-
-    .guide-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .guide-toggle input {
-      accent-color: var(--indigo);
-      width: 15px;
-      height: 15px;
-      cursor: pointer;
-    }
-
-    .guide-caption {
-      font-size: 0.8rem;
-      color: #64748b;
-      text-align: center;
-      max-width: 440px;
-    }
-
-    .btn-download {
-      display: inline-block;
-      background: linear-gradient(135deg, #16a34a, #059669);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 26px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-align: center;
-      width: 100%;
-      max-width: 340px;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
-      transition: transform 0.15s ease;
-    }
-
-    .btn-download:hover { transform: translateY(-1px); }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .content-section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-    }
-
-    .content-section h2 { font-size: 1.26rem; margin-bottom: 10px; letter-spacing: -0.01em; }
-    .content-section p, .content-section li { color: var(--muted); font-size: 0.96rem; margin-bottom: 8px; }
-    .content-section ol, .content-section ul { padding-left: 20px; }
-
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--text);
-      font-size: 0.85rem;
-    }
-
-    td { color: var(--muted); }
-    td a, p a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    td a:hover, p a:hover { text-decoration: underline; }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin-bottom: 10px;
-      background: #fcfdff;
-      transition: all 0.16s ease;
-    }
-
-    details[open] {
-      background: #fff;
-      border-color: #c7d2fe;
-      box-shadow: 0 4px 12px rgba(67, 56, 202, 0.05);
-    }
-
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "+";
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: #e0e7ff;
-      color: var(--indigo);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1rem;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    details[open] summary::after {
-      transform: rotate(45deg);
-      background: #c7d2fe;
-    }
-
-    details p { margin-top: 10px; margin-bottom: 0; font-size: 0.94rem; }
-
-    .note-box {
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      color: #312e81;
-      border-radius: 12px;
-      padding: 12px 15px;
-      font-size: 0.9rem;
-      margin-top: 12px;
-    }
-
-    .note-box a { color: #3730a3; font-weight: 700; text-decoration: underline; }
-
-    footer {
-      text-align: center;
-      padding: 26px 18px 42px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-bottom: 10px;
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    footer a:hover { color: var(--primary); }
-
-    @media (max-width: 820px) {
-      .nav-links { display: none; }
-    }
-
-    @media (max-width: 560px) {
-      .tool-card, .content-section { padding: 18px; }
-      th, td { padding: 8px 6px; font-size: 0.84rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>US Visa Photo Resizer — 600×600 px (2×2 in) Under 240KB JPG</title>
+  <meta name="description" content="Crop and compress US Visa (DS-160, B1/B2, F1, H-1B, DV Lottery) photos to exact 600×600 or 1200×1200 px square JPEG under 240KB. Free, local &amp; private.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://quickkb.github.io/us-visa-photo-resizer.html">
+  <meta name="theme-color" content="#0F5C52">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickKB">
+  <meta property="og:title" content="US Visa Photo Resizer — 600×600 px (2×2 in) Under 240KB JPG">
+  <meta property="og:description" content="Crop and compress US Visa (DS-160, B1/B2, F1, H-1B, DV Lottery) photos to exact 600×600 or 1200×1200 px square JPEG under 240KB. Free, local &amp; private.">
+  <meta property="og:url" content="https://quickkb.github.io/us-visa-photo-resizer.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="US Visa Photo Resizer — 600×600 px (2×2 in) Under 240KB JPG">
+  <meta name="twitter:description" content="Crop and compress US Visa (DS-160, B1/B2, F1, H-1B, DV Lottery) photos to exact 600×600 or 1200×1200 px square JPEG under 240KB. Free, local &amp; private.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "US Visa Photo Resizer (DS-160)", "url": "https://quickkb.github.io/us-visa-photo-resizer.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (Web Browser)", "isAccessibleForFree": true, "description": "Crop and resize US visa photos to 600x600 px under 240 KB JPEG.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
-<body>
-
-  <header>
-    <div class="nav">
-      <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="3"/>
-            <circle cx="8.5" cy="10" r="1.5" fill="currentColor" stroke="none"/>
-            <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17"/>
-          </svg>
-        </span>
-        QuickKB
-        <span class="brand-pill">FREE</span>
-      </a>
-      <nav class="nav-links">
-        <a href="/resize-image-to-20kb.html">20KB</a>
-        <a href="/signature-resizer-20kb.html">Signature</a>
-        <a href="/compress-image-to-50kb.html">50KB</a>
-        <a href="/compress-image-to-100kb.html">100KB</a>
-        <a href="/passport-photo-resizer.html">Passport</a>
-        <a href="/us-visa-photo-resizer.html" class="active">US Visa</a>
-        <a href="/about.html">About</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+<body data-tool="resizer" data-guide-lang="both">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="QuickKB Home">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#EBF5F3"/><path d="M18 14v30a4 4 0 0 0 4 4h28" stroke="#0F5C52" stroke-width="5" stroke-linecap="round"/><path d="M46 50V20a4 4 0 0 0-4-4H14" stroke="#0F5C52" stroke-width="5" stroke-linecap="round"/><path d="M35 35l12 12M35 35h10M35 35v10" stroke="#EA580C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-word">Quick<span class="dot">·</span>KB</span>
+      <span class="brand-pill">FREE</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary"><a class="nav-link" href="resize-image-to-20kb.html">20KB</a><a class="nav-link" href="compress-image-to-50kb.html">50KB</a><a class="nav-link" href="compress-image-to-100kb.html">100KB</a><a class="nav-link" href="signature-resizer-20kb.html">Signature</a><a class="nav-link" href="pan-card-photo-resizer.html">PAN Card</a><a class="nav-link" href="exam-photo-resizer.html">Exams</a><a class="nav-link" href="passport-photo-resizer.html">Passport</a><a class="nav-link" href="international-visa-photo.html">Global Visa</a></nav>
+    <div class="nav-actions">
+      <button type="button" class="all-tools-btn" data-open-tools aria-expanded="false" aria-controls="megaPopup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">All 19 Tools</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button type="button" class="hamburger-btn" data-open-tools aria-expanded="false" aria-label="Open all tools menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
     </div>
-  </header>
-
-  <main>
-    <div class="breadcrumb"><a href="/">Home</a> &rsaquo; US Visa Photo Resizer</div>
-
-    <section class="hero">
-      <div class="hero-icon-pill" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M3.6 9h16.8"/>
-          <path d="M3.6 15h16.8"/>
-          <path d="M12 3a13 13 0 0 1 0 18"/>
-          <path d="M12 3a13 13 0 0 0 0 18"/>
-        </svg>
-      </div>
-      <h1>US Visa Photo <span class="grad-text">Resizer</span></h1>
-      <p>Crop any portrait into a 1:1 square JPEG between 600×600 px and 1200×1200 px at 240 KB or less—with face framing and an optional eye-zone preview guide.</p>
-      <div class="privacy-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4" y="11" width="16" height="10" rx="2"/>
-          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-        </svg>
-        Private by design — Processed locally in your browser
-      </div>
-    </section>
-
-    <section class="tool-card">
-      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
-
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a US Visa photo">
-        <div class="upload-badge" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M3.6 9h16.8"/>
-            <path d="M3.6 15h16.8"/>
-            <path d="M12 3a13 13 0 0 1 0 18"/>
-            <path d="M12 3a13 13 0 0 0 0 18"/>
-          </svg>
-        </div>
-        <strong id="dropTitle">Tap or Drag &amp; Drop Your Portrait Photo Here</strong>
-        <small id="dropSub">Supports JPG, PNG, WebP — Plain white or off-white wall, no eyeglasses</small>
-      </div>
-
-      <div class="section-label">1. Choose a Square US Visa Preset</div>
-      <div class="presets" id="presets">
-        <button type="button" class="preset-btn active" data-kb="240" data-size="600">600×600 px (&le; 240 KB)</button>
-        <button type="button" class="preset-btn" data-kb="240" data-size="1200">1200×1200 px (Max)</button>
-        <button type="button" class="preset-btn" data-kb="240" data-size="800">800×800 px (Balanced)</button>
-        <button type="button" class="preset-btn" data-kb="240" data-size="1000">1000×1000 px (Crisp)</button>
-        <button type="button" class="preset-btn" data-kb="200" data-size="600">600×600 px (200 KB Safe)</button>
-      </div>
-
-      <div class="section-label">2. Fine-Tune Square Size &amp; Framing</div>
-      <div class="controls-grid">
-        <div class="field">
-          <label for="squareSize">Square Size (px)</label>
-          <input type="number" id="squareSize" value="600" min="200" max="2000" />
-        </div>
-        <div class="field">
-          <label for="targetKb">Max File Size (KB)</label>
-          <input type="number" id="targetKb" value="240" min="10" max="500" />
-        </div>
-        <div class="field">
-          <label for="cropAlign">Vertical Face Framing</label>
-          <select id="cropAlign">
-            <option value="0.2" selected>Upper (Best for Tall Selfies)</option>
-            <option value="0.35">Slightly Upper</option>
-            <option value="0.5">Center</option>
-            <option value="0.8">Lower</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="outputFormat">Output Format</label>
-          <select id="outputFormat" disabled>
-            <option value="image/jpeg" selected>JPEG (.jpg — Required)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button type="button" id="compressBtn" class="btn-primary" disabled>Create Square US Visa JPEG</button>
-        <button type="button" id="resetBtn" class="btn-secondary hidden">Choose Another Photo</button>
-      </div>
-      <div id="statusMsg" class="status-msg"></div>
-
-      <div id="resultBox" class="result-box hidden">
-        <div class="stats-row">
-          <div class="stat"><span>Original Size</span><strong id="origSizeText">—</strong></div>
-          <div class="stat highlight"><span>New Size</span><strong id="newSizeText">—</strong></div>
-          <div class="stat"><span>Dimensions</span><strong id="dimsText">—</strong></div>
-          <div class="stat highlight"><span>Reduced By</span><strong id="savedText">—</strong></div>
-        </div>
-        <div class="preview-wrap">
-          <div class="preview-stage">
-            <img id="previewImg" alt="Resized US Visa square photo preview" />
-            <div id="guideOverlay" class="guide-overlay" aria-hidden="true">
-              <div class="guide-eye-band"></div>
-              <div class="guide-center-line"></div>
-            </div>
-          </div>
-          <label class="guide-toggle">
-            <input type="checkbox" id="toggleGuide" checked />
-            Show eye-zone guide (56%–69% height from bottom)
-          </label>
-          <div class="guide-caption">Visual aid only — guide lines are never saved in your downloaded JPEG. Aim to center your head with both eyes inside the shaded band.</div>
-          <a id="downloadBtn" class="btn-download" download="quickkb-us-visa-600x600.jpg">Download US Visa JPEG</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="requirements" class="content-section">
-      <h2>US Visa Digital Image Requirements</h2>
-      <p>Digital uploads for U.S. visa applications follow strict technical standards. Always verify the latest instructions directly on <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a>, as final photo acceptance is at the discretion of the U.S. embassy or consulate.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Specification</th>
-              <th>Digital Image Standard</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Aspect Ratio &amp; Pixels</td>
-              <td>1:1 Square — 600×600 px (min) to 1200×1200 px (max); DV Program specifies 600×600 px</td>
-            </tr>
-            <tr>
-              <td>File Format &amp; Color</td>
-              <td>JPEG (.jpg) in color (24-bit sRGB)</td>
-            </tr>
-            <tr>
-              <td>Maximum File Size</td>
-              <td>240 KB or less (compression ratio &le; 20:1)</td>
-            </tr>
-            <tr>
-              <td>Head &amp; Eye Height</td>
-              <td>Head 50%–69% of total height; eye level 56%–69% from the bottom</td>
-            </tr>
-            <tr>
-              <td>Background &amp; Recency</td>
-              <td>Plain white or off-white background, taken within the last 6 months</td>
-            </tr>
-            <tr>
-              <td>Eyeglasses &amp; Pose</td>
-              <td>No eyeglasses (rare medical exceptions require a signed doctor’s statement); full-face view, neutral expression, both eyes open</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note-box">
-        <strong>Looking for other sizes?</strong> Try our <a href="/passport-photo-resizer.html">Passport Photo Resizer</a> for 35×45 mm or 50×70 mm portraits, or return to the <a href="/">QuickKB Home Page</a> for 20KB, 50KB, 100KB, and Signature tools.
-      </div>
-    </section>
-
-    <section id="how-to-use" class="content-section">
-      <h2>How to Make a Square US Visa Photo Online</h2>
-      <ol>
-        <li><strong>Take a clean front-facing photo:</strong> Stand in front of a plain white or off-white wall with even lighting, look straight at the camera with both eyes open, keep a neutral expression, and remove eyeglasses, headphones, and non-religious head coverings.</li>
-        <li><strong>Upload &amp; pick your square size:</strong> Choose <em>600×600 px</em> (works broadly across DS-160 and DV Lottery portals) or up to <em>1200×1200 px</em>, keeping max file size at 240 KB.</li>
-        <li><strong>Check eye framing &amp; download:</strong> Use the dashed preview guide to confirm your face is centered and eyes sit inside the shaded band (adjust <em>Vertical Face Framing</em> if needed), then download your JPEG.</li>
-      </ol>
-      <p><strong>Decimal-safe KB check:</strong> QuickKB targets 1 KB = 1,000 bytes (so 240 KB targets 240,000 bytes), helping your photo stay safely under both decimal (240,000 B) and binary (245,760 B) upload checks.</p>
-    </section>
-
-    <section id="tips" class="content-section">
-      <h2>Common Reasons Photos Get Rejected</h2>
-      <ul>
-        <li><strong>Shadows or textured wall:</strong> Stand a couple of feet away from the wall and face soft natural daylight so shadows don’t fall behind your head or neck.</li>
-        <li><strong>Digital edits or beauty filters:</strong> Do not airbrush, smooth skin, or digitally alter your appearance or background.</li>
-        <li><strong>Tight selfie crop:</strong> Camera lenses held too close distort facial proportions and leave too little headroom for a 50%–69% head height ratio. Have someone take the photo straight-on at eye level.</li>
-        <li><strong>Low quality or scanned ID:</strong> Photos copied from driver’s licenses, passports, or printed documents are not accepted.</li>
-      </ul>
-    </section>
-
-    <section id="faq" class="content-section">
-      <h2>Frequently Asked Questions</h2>
-      <details>
-        <summary>What are the digital photo size requirements for a US Visa?</summary>
-        <p>Digital US Visa images require a 1:1 square aspect ratio from 600×600 pixels (minimum) to 1200×1200 pixels (maximum), in color JPEG (.jpg) format, with a file size of 240 KB or less. Note that Diversity Visa (DV) Program online entries specify 600×600 pixels.</p>
-      </details>
-      <details>
-        <summary>Are eyeglasses allowed in US Visa photos?</summary>
-        <p>No. Eyeglasses are generally not permitted in new US Visa photos, except in rare documented medical cases (such as recent eye surgery) accompanied by a signed statement from a medical professional.</p>
-      </details>
-      <details>
-        <summary>Will the eye-zone guide lines appear in my downloaded photo?</summary>
-        <p>No. The dashed guide overlay is strictly a visual preview aid inside your browser and is never saved into your downloaded JPEG file.</p>
-      </details>
-      <details>
-        <summary>Are my visa photos uploaded to any server?</summary>
-        <p>No. All resizing, cropping, and JPEG compression run locally inside your browser using HTML5 Canvas. Your photos stay on your device.</p>
-      </details>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/resize-image-to-20kb.html">20KB Photo</a>
-      <a href="/signature-resizer-20kb.html">Signature</a>
-      <a href="/compress-image-to-50kb.html">50KB Tool</a>
-      <a href="/compress-image-to-100kb.html">100KB Tool</a>
-      <a href="/passport-photo-resizer.html">Passport</a>
-      <a href="/us-visa-photo-resizer.html">US Visa</a>
-      <a href="/about.html">About</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/contact.html">Contact</a>
+  </div>
+</header>
+<div class="mega-backdrop" id="megaBackdrop"></div>
+<nav class="mega-popup" id="megaPopup" aria-label="All QuickKB Tools Directory">
+  <div class="mega-head">
+    <p class="mega-title">All QuickKB Tools &amp; Pages (19)</p>
+    <div class="mega-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="mega-search" id="megaSearch" type="search" placeholder="Search exam, KB size, visa, signature..." aria-label="Search QuickKB tools"></div>
+    <button type="button" class="mega-close" id="megaClose" aria-label="Close tools menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="mega-grid"><div class="mega-col"><h4>Core KB &amp; Size Tools</h4><ul class="mega-list"><li><a class="mega-item" href="index.html" data-kw="resize compress kb image reducer photo size kam"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="mega-label">Exact KB Studio<small>All sizes 5–500 KB</small></span></a></li><li><a class="mega-item" href="resize-image-to-20kb.html" data-kw="20kb 15kb 10kb small photo"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="mega-label">Resize to 20KB<small>Strict 10–20 KB forms</small></span></a></li><li><a class="mega-item" href="compress-image-to-50kb.html" data-kw="50kb exam recruitment photo"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="mega-label">Compress to 50KB<small>Job &amp; ID photo size</small></span></a></li><li><a class="mega-item" href="compress-image-to-100kb.html" data-kw="100kb resume id proof certificate"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="mega-label">Compress to 100KB<small>Crisp scans &amp; resumes</small></span></a></li><li><a class="mega-item" href="compress-image-to-200kb.html" data-kw="200kb jee neet upsc global"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="mega-label">Compress to 200KB<small>High-limit uploads</small></span><span class="mega-tag new">New</span></a></li></ul></div><div class="mega-col"><h4>Signature &amp; Exam Kits</h4><ul class="mega-list"><li><a class="mega-item" href="signature-resizer-20kb.html" data-kw="signature sign crop white background darken ink 140x60 236x79"><span class="mega-ico warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span><span class="mega-label">Signature Studio<small>Crop, clean, draw</small></span><span class="mega-tag">Popular</span></a></li><li><a class="mega-item" href="pan-card-photo-resizer.html" data-kw="pan card nsdl protean utiitsl 213x213 200 dpi 300 600"><span class="mega-ico warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 10h6M13 14h4"/></svg></span><span class="mega-label">PAN Card Resizer<small>NSDL &amp; UTIITSL DPI</small></span><span class="mega-tag">Popular</span></a></li><li><a class="mega-item" href="exam-photo-resizer.html" data-kw="ssc cgl chsl ibps sbi bank upsc triple neet postcard rrb gds rpsc sarathi dl"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span><span class="mega-label">All-in-One Exam Kit<small>SSC, IBPS, UPSC, NEET</small></span><span class="mega-tag new">New</span></a></li><li><a class="mega-item" href="name-date-on-photo.html" data-kw="name date dop photo neet recruitment"><span class="mega-ico warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="mega-label">Name &amp; Date Strip<small>Auto DOP bottom bar</small></span><span class="mega-tag new">New</span></a></li><li><a class="mega-item" href="photo-checker.html" data-kw="verify check dimensions dpi kb reject fix"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="mega-label">Photo Rule Checker<small>Check + Auto-Fix</small></span><span class="mega-tag new">New</span></a></li></ul></div><div class="mega-col"><h4>Passport, Visa &amp; Utility</h4><ul class="mega-list"><li><a class="mega-item" href="passport-photo-resizer.html" data-kw="passport seva 35x45mm indonesia pas foto 3x4 4x6 latar merah biru kuning"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 18c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5"/></svg></span><span class="mega-label">Passport Photo<small>India 630×810, 3×4</small></span></a></li><li><a class="mega-item active" href="us-visa-photo-resizer.html" data-kw="us visa ds160 dv lottery 2x2 240kb"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="mega-label">US Visa Photo<small>DS-160 600×600 px</small></span></a></li><li><a class="mega-item" href="international-visa-photo.html" data-kw="uk schengen europe canada australia uae dubai singapore oci evisa"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="mega-label">Global Visa Hub<small>UK, EU, CA, AU, SG</small></span><span class="mega-tag new">New</span></a></li><li><a class="mega-item" href="passport-photo-sheet-maker.html" data-kw="print sheet 4x6 a4 passport studio"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="mega-label">4×6 Print Sheet<small>Tile 4–12 copies</small></span><span class="mega-tag new">New</span></a></li><li><a class="mega-item" href="format-converter.html" data-kw="png webp bmp gif jpg convert heic"><span class="mega-ico warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="mega-label">Format Converter<small>PNG/WebP/BMP → JPG</small></span><span class="mega-tag new">New</span></a></li></ul></div><div class="mega-col"><h4>Guides &amp; Trust Pages</h4><ul class="mega-list"><li><a class="mega-item" href="photo-ka-size-kam-kaise-kare.html" data-kw="photo ka size kam kaise kare mobile guide hindi"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V5z"/></svg></span><span class="mega-label">Hindi Mobile Guide<small>Step-by-step हिन्दी</small></span></a></li><li><a class="mega-item" href="about.html" data-kw="about quickkb local canvas"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span class="mega-label">About QuickKB<small>Privacy-first mission</small></span></a></li><li><a class="mega-item" href="privacy.html" data-kw="privacy policy cookies adsense"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mega-label">Privacy Policy<small>No uploads + cookies</small></span></a></li><li><a class="mega-item" href="contact.html" data-kw="contact support preset request"><span class="mega-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="mega-label">Contact &amp; Requests<small>Report bug or preset</small></span></a></li></ul></div></div>
+  <p class="mega-empty" id="megaEmpty">No matching tool found. Try "20KB", "PAN", "SSC", "Passport", or "Visa".</p>
+  <div class="mega-foot">
+    <span>Processed locally in your browser — images stay on your device.</span>
+    <a href="photo-ka-size-kam-kaise-kare.html">Read Hindi Mobile Guide →</a>
+  </div>
+</nav>
+<main id="main" class="container">
+  <section class="hero anim anim-1">
+    <div class="privacy-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Private In-Browser Processing • Zero Server Uploads</span></div>
+    <h1>US Visa Photo Resizer (600×600 px, &lt;240 KB)</h1>
+    <p class="lead">Format square 2×2 inch (51×51 mm) JPEG photos for DS-160, B1/B2, F1 student visas, and Green Card / DV Lottery—with oval head guide and decimal-safe 240 KB cap.</p>
+    <p class="lead-hi">अमेरिकी वीज़ा (DS-160, B1/B2, F1, DV Lottery) के लिए सटीक 600×600 या 1200×1200 px (2×2 इंच) और 240 KB से कम की JPG फ़ोटो तुरंत बनाएँ।</p>
+    <div class="hero-badges"><span class="mini-badge ok">600×600 to 1200×1200 px</span><span class="mini-badge warm">Under 240 KB Cap</span><span class="mini-badge ">No Eyeglasses Reminder</span></div>
+  </section>
+  <div class="workspace anim anim-2">
+  <section class="card" aria-label="Upload and Configure">
+    <div class="card-head">
+      <h2 class="card-title"><span class="step-dot">1</span>Upload &amp; Configure</h2>
+      <span class="card-meta">JPG • PNG • WebP • BMP</span>
     </div>
-    <p>&copy; <span id="year"></span> QuickKB &bull; Free, fast &amp; private browser-based image resizer.</p>
-  </footer>
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="image/*">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment">
+      <div class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+      <p class="drop-title">Tap to upload or drag &amp; drop your photo</p>
+      <p class="drop-sub">Press Ctrl+V on desktop to paste a screenshot • Stays on your device</p>
+      <div class="drop-actions">
+        <label class="btn btn-soft" for="fileInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg> Choose Photo</label>
+        <label class="btn btn-ghost" for="cameraInput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Camera</label>
+        <button type="button" class="btn btn-warm" id="sampleBtn">Try Sample</button>
+      </div>
+    </div>
+    <div class="loaded-bar" id="loadedBar">
+      <img class="loaded-thumb" id="loadedThumb" alt="Uploaded photo thumbnail" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+      <div class="loaded-info"><div class="loaded-name" id="loadedName">photo.jpg</div><div class="loaded-stats" id="loadedStats">—</div></div>
+      <button type="button" class="btn btn-soft" id="changePhotoBtn">Change Photo</button>
+    </div>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    <div class="section-label"><span>Quick Preset Size</span><span>Tap to auto-set</span></div>
+    <div class="pill-row"><button type="button" class="preset-pill active" data-preset='{&quot;slug&quot;: &quot;us-ds160-600&quot;, &quot;label&quot;: &quot;DS-160 (600\u00d7600)&quot;, &quot;kb&quot;: 195, &quot;w&quot;: 600, &quot;h&quot;: 600, &quot;dpi&quot;: 300, &quot;minKB&quot;: 10, &quot;format&quot;: &quot;image/jpeg&quot;, &quot;framing&quot;: &quot;upper&quot;, &quot;showFaceGuide&quot;: true, &quot;stage&quot;: &quot;square&quot;, &quot;note&quot;: &quot;Standard US Visa digital upload: 600\u00d7600 px (2\u00d72 in), JPEG under 240 KB.&quot;}'>DS-160 (600×600)</button><button type="button" class="preset-pill" data-preset='{&quot;slug&quot;: &quot;us-dv-1200&quot;, &quot;label&quot;: &quot;High-Res (1200\u00d71200)&quot;, &quot;kb&quot;: 220, &quot;w&quot;: 1200, &quot;h&quot;: 1200, &quot;dpi&quot;: 300, &quot;format&quot;: &quot;image/jpeg&quot;, &quot;framing&quot;: &quot;upper&quot;, &quot;showFaceGuide&quot;: true, &quot;stage&quot;: &quot;square&quot;, &quot;note&quot;: &quot;Max allowed square resolution (1200\u00d71200 px) while staying under 240 KB.&quot;}'>High-Res (1200×1200)</button><button type="button" class="preset-pill" data-preset='{&quot;slug&quot;: &quot;us-safe-200kb&quot;, &quot;label&quot;: &quot;Strict Safe (200 KB)&quot;, &quot;kb&quot;: 198, &quot;w&quot;: 600, &quot;h&quot;: 600, &quot;dpi&quot;: 300, &quot;format&quot;: &quot;image/jpeg&quot;, &quot;framing&quot;: &quot;upper&quot;, &quot;showFaceGuide&quot;: true, &quot;stage&quot;: &quot;square&quot;, &quot;note&quot;: &quot;Comfortable safety cushion under 240 KB cap.&quot;}'>Strict Safe (200 KB)</button></div>
+    <p class="slider-tip" id="presetLiveNote"></p>
+    
 
-    const fileInput = document.getElementById("fileInput");
-    const dropzone = document.getElementById("dropzone");
-    const dropTitle = document.getElementById("dropTitle");
-    const dropSub = document.getElementById("dropSub");
-    const presetButtons = document.querySelectorAll(".preset-btn");
-    const squareSizeInput = document.getElementById("squareSize");
-    const targetKbInput = document.getElementById("targetKb");
-    const cropAlignSelect = document.getElementById("cropAlign");
-    const compressBtn = document.getElementById("compressBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const statusMsg = document.getElementById("statusMsg");
-    const resultBox = document.getElementById("resultBox");
-    const origSizeText = document.getElementById("origSizeText");
-    const newSizeText = document.getElementById("newSizeText");
-    const dimsText = document.getElementById("dimsText");
-    const savedText = document.getElementById("savedText");
-    const previewImg = document.getElementById("previewImg");
-    const guideOverlay = document.getElementById("guideOverlay");
-    const toggleGuide = document.getElementById("toggleGuide");
-    const downloadBtn = document.getElementById("downloadBtn");
+    <div class="slider-box">
+      <div class="slider-top">
+        <label for="kbRange">Target File Size (KB)</label>
+        <div class="nudge-group">
+          <button type="button" class="nudge-btn" id="kbMinus" aria-label="Decrease target KB">−</button>
+          <input class="nudge-input" id="kbInput" type="number" min="10" max="240" value="195" aria-label="Target KB value">
+          <span class="nudge-unit">KB</span>
+          <button type="button" class="nudge-btn" id="kbPlus" aria-label="Increase target KB">+</button>
+        </div>
+      </div>
+      <div class="range-wrap">
+        <div class="range-bubble" id="kbBubble">195 KB</div>
+        <input class="qk-range" id="kbRange" type="range" min="10" max="240" value="195">
+      </div>
+      <div class="tick-row"><button type="button" class="tick-btn" data-val="20">20</button><button type="button" class="tick-btn" data-val="60">60</button><button type="button" class="tick-btn" data-val="120">120</button><button type="button" class="tick-btn" data-val="180">180</button><button type="button" class="tick-btn" data-val="200">200</button><button type="button" class="tick-btn" data-val="240">240 KB</button></div>
+      <p class="slider-tip">Decimal-safe targeting (1 KB = 1,000 bytes) helps pass stricter portal checks.</p>
+    </div>
 
-    let currentFile = null;
-    let loadedImg = null;
-    let currentOutputUrl = null;
+    <details class="adv-details">
+      <summary><span>Advanced Settings (Width, Height, DPI, Format, Framing)</span><span>▾</span></summary>
+      <div class="adv-body">
+        <div class="field"><label for="widthInput">Width (px — optional)</label><input id="widthInput" type="number" min="20" max="6000" placeholder="Auto"></div>
+        <div class="field"><label for="heightInput">Height (px — optional)</label><input id="heightInput" type="number" min="20" max="6000" placeholder="Auto"></div>
+        <div class="field"><label for="formatSel">Output Format</label>
+          <select id="formatSel"><option value="image/jpeg">JPG (Most Forms)</option><option value="image/webp">WebP (Smallest)</option><option value="image/png">PNG (Lossless)</option></select></div>
+        <div class="field"><label for="dpiSel">JPEG DPI Header</label>
+          <select id="dpiSel"><option value="0">Auto / Default</option><option value="96">96 DPI (Web)</option><option value="200">200 DPI (NSDL / IBPS)</option><option value="300">300 DPI (Print / UTI)</option><option value="600">600 DPI (UTIITSL Sign)</option></select></div>
+        <div class="field"><label for="framingSel">Crop Framing</label>
+          <select id="framingSel"><option value="upper">Upper (Selfies &amp; Portraits)</option><option value="center">Center</option><option value="lower">Lower</option></select></div>
+        
+      </div>
+    </details>
 
-    function formatBytes(bytes) {
-      if (bytes < 1024) return bytes + " B";
-      const kb = bytes / 1024;
-      return kb < 1024 ? kb.toFixed(1) + " KB" : (kb / 1024).toFixed(2) + " MB";
-    }
+    <div class="action-stack">
+      <button type="button" class="btn btn-primary" id="resizeBtn"><span>Resize Image</span> →</button>
+      <button type="button" class="btn btn-download" id="downloadBtn" disabled>
+        <span class="dl-left"><strong id="dlTitle">Download Resized JPG</strong><small id="dlSub">Upload or try a sample photo first</small></span>
+        <span class="dl-badge" id="dlBadge">Waiting</span>
+      </button>
+      <div class="receipt-box" id="receiptBox"></div>
+      <div class="history-strip" id="historyStrip"><small>Session Downloads (tap to re-save):</small><div class="history-pills" id="historyPills"></div></div>
+    </div>
+  </section>
 
-    toggleGuide.addEventListener("change", () => {
-      guideOverlay.classList.toggle("hidden", !toggleGuide.checked);
-    });
-
-    dropzone.addEventListener("click", () => fileInput.click());
-    dropzone.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        fileInput.click();
-      }
-    });
-
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
-    });
-
-    dropzone.addEventListener("dragleave", () => {
-      dropzone.classList.remove("dragover");
-    });
-
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleFile(e.dataTransfer.files[0]);
-      }
-    });
-
-    fileInput.addEventListener("change", () => {
-      if (fileInput.files && fileInput.files[0]) {
-        handleFile(fileInput.files[0]);
-      }
-    });
-
-    function handleFile(file) {
-      if (!file.type.startsWith("image/")) {
-        statusMsg.textContent = "Please select a valid JPG, PNG, or WebP portrait image.";
-        return;
-      }
-      currentFile = file;
-      const tempUrl = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        loadedImg = img;
-        URL.revokeObjectURL(tempUrl);
-        dropTitle.textContent = file.name;
-        dropSub.textContent = `Original: ${formatBytes(file.size)} (${img.naturalWidth} × ${img.naturalHeight} px)`;
-        compressBtn.disabled = false;
-        resetBtn.classList.remove("hidden");
-        statusMsg.textContent = "Photo loaded! Choose a square size (600–1200 px) and tap Create.";
-        resultBox.classList.add("hidden");
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(tempUrl);
-        statusMsg.textContent = "Could not load this image. Please try another photo.";
-      };
-      img.src = tempUrl;
-    }
-
-    presetButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        presetButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        targetKbInput.value = btn.dataset.kb;
-        squareSizeInput.value = btn.dataset.size;
-      });
-    });
-
-    [squareSizeInput, targetKbInput].forEach((el) => {
-      el.addEventListener("input", () => {
-        presetButtons.forEach((b) => b.classList.remove("active"));
-      });
-    });
-
-    resetBtn.addEventListener("click", () => {
-      if (currentOutputUrl) {
-        URL.revokeObjectURL(currentOutputUrl);
-        currentOutputUrl = null;
-      }
-      currentFile = null;
-      loadedImg = null;
-      fileInput.value = "";
-      dropTitle.textContent = "Tap or Drag & Drop Your Portrait Photo Here";
-      dropSub.textContent = "Supports JPG, PNG, WebP — Plain white or off-white wall, no eyeglasses";
-      compressBtn.disabled = true;
-      resetBtn.classList.add("hidden");
-      resultBox.classList.add("hidden");
-      statusMsg.textContent = "";
-    });
-
-    function drawSquareCanvas(img, size, alignRatio) {
-      const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-
-      const srcRatio = img.naturalWidth / img.naturalHeight;
-      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
-
-      if (srcRatio > 1) {
-        sw = img.naturalHeight;
-        sx = (img.naturalWidth - sw) * 0.5;
-      } else if (srcRatio < 1) {
-        sh = img.naturalWidth;
-        sy = (img.naturalHeight - sh) * alignRatio;
-      }
-
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
-      return canvas;
-    }
-
-    function canvasToBlob(canvas, quality) {
-      return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => {
-          if (blob) resolve(blob);
-          else reject(new Error("Compression failed"));
-        }, "image/jpeg", quality);
-      });
-    }
-
-    async function findBestQuality(canvas, targetBytes) {
-      const highBlob = await canvasToBlob(canvas, 0.94);
-      if (highBlob.size <= targetBytes) return highBlob;
-
-      let low = 0.08;
-      let high = 0.94;
-      let bestBlob = await canvasToBlob(canvas, low);
-
-      if (bestBlob.size > targetBytes) return bestBlob;
-
-      for (let i = 0; i < 8; i++) {
-        const mid = (low + high) / 2;
-        const blob = await canvasToBlob(canvas, mid);
-        if (blob.size <= targetBytes) {
-          bestBlob = blob;
-          low = mid;
-        } else {
-          high = mid;
-        }
-      }
-      return bestBlob;
-    }
-
-    compressBtn.addEventListener("click", async () => {
-      if (!loadedImg || !currentFile) return;
-
-      const rawSize = Number(squareSizeInput.value);
-      const sq = Math.max(200, Math.min(2000, Number.isFinite(rawSize) && rawSize > 0 ? Math.round(rawSize) : 600));
-      const targetKB = Math.max(10, Math.min(500, Number(targetKbInput.value) || 240));
-      const targetBytes = Math.floor(targetKB * 1000);
-      const alignRatio = Number(cropAlignSelect.value);
-
-      compressBtn.disabled = true;
-      compressBtn.textContent = "Processing...";
-      statusMsg.textContent = "Cropping to 1:1 square & optimizing JPEG size...";
-
-      try {
-        const canvas = drawSquareCanvas(loadedImg, sq, alignRatio);
-        const finalBlob = await findBestQuality(canvas, targetBytes);
-
-        if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
-        currentOutputUrl = URL.createObjectURL(finalBlob);
-
-        const displayKb = Math.max(1, Math.round(finalBlob.size / 1024));
-        previewImg.src = currentOutputUrl;
-        downloadBtn.href = currentOutputUrl;
-        downloadBtn.download = `quickkb-us-visa-${sq}x${sq}-${displayKb}kb.jpg`;
-        downloadBtn.textContent = `Download ${formatBytes(finalBlob.size)} JPG`;
-
-        origSizeText.textContent = formatBytes(currentFile.size);
-        newSizeText.textContent = formatBytes(finalBlob.size);
-        dimsText.textContent = `${sq} × ${sq} px`;
-
-        const savedPct = currentFile.size > 0
-          ? Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100)
-          : 0;
-        savedText.textContent = savedPct > 0 ? `${savedPct}% smaller` : "Optimized";
-
-        resultBox.classList.remove("hidden");
-
-        if (finalBlob.size > targetBytes) {
-          statusMsg.textContent = `Could not reach ${targetKB} KB at ${sq}×${sq} px. Try choosing 600×600 px or 800×800 px.`;
-        } else if (sq < 600 || sq > 1200) {
-          statusMsg.textContent = `Saved as ${sq}×${sq} px (${formatBytes(finalBlob.size)}). Note: official US Visa digital images use 600×600 to 1200×1200 px.`;
-        } else {
-          statusMsg.textContent = `Done! Saved as ${sq}×${sq} px JPEG, ${formatBytes(finalBlob.size)} (under ${targetKB} KB).`;
-        }
-      } catch (err) {
-        statusMsg.textContent = "Something went wrong while processing. Please try another photo.";
-      } finally {
-        compressBtn.disabled = false;
-        compressBtn.textContent = "Create Square US Visa JPEG";
-      }
-    });
-  </script>
+  <section class="card" aria-label="Live Preview and Comparison">
+    <div class="card-head">
+      <h2 class="card-title"><span class="step-dot">2</span>Live Preview &amp; Comparison</h2>
+      <span class="card-meta">Local Browser Engine</span>
+    </div>
+    <div class="preview-stage square" id="previewStage">
+      <div class="preview-empty" id="previewEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <strong>Your before / after preview appears here</strong>
+        <span>Drag the center handle left &amp; right after resizing</span>
+      </div>
+      <div class="compare-wrap" id="compareWrap" style="--split:50%">
+        <img class="compare-img" id="imgBefore" alt="Original photo preview">
+        <div class="compare-after-mask"><img class="compare-img" id="imgAfter" alt="Resized photo preview"></div>
+        <span class="cmp-label left" id="cmpBeforeLbl">Before</span>
+        <span class="cmp-label right" id="cmpAfterLbl">After</span>
+        <div class="compare-handle"><div class="compare-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></div></div>
+      </div>
+      <svg class="face-guide" id="faceGuide" viewBox="0 0 350 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <ellipse cx="175" cy="205" rx="92" ry="125" fill="none" stroke="rgba(234,88,12,0.75)" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="60" y1="185" x2="290" y2="185" stroke="rgba(15,92,82,0.65)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="175" y="42" text-anchor="middle" fill="#0F5C52" font-size="11" font-weight="700">Crown near top</text>
+  <text x="175" y="352" text-anchor="middle" fill="#EA580C" font-size="11" font-weight="700">Chin guide</text>
+</svg>
+    </div>
+    <div class="spec-pills" id="specPills">
+      <span class="spec-pill">Ready for instant resize</span>
+      <span class="spec-pill">No watermark</span>
+      <span class="spec-pill">Works offline after load</span>
+    </div>
+  </section>
+</div>
+<script>window.QK_CONFIG = {"defaultKB": 195};</script><section class="content-card">
+  <h2>US Department of State Digital Photo Checklist</h2>
+  <p class="sub">Key technical and appearance rules for US visa / DV uploads:</p>
+  <div class="spec-table-wrap"><table class="qk-table"><thead><tr><th>Requirement</th><th>Official Spec</th><th>Quick Note</th></tr></thead><tbody><tr><td data-label="Requirement">Dimensions</td><td data-label="Official Spec">600×600 to 1200×1200 px</td><td data-label="Quick Note">1:1 square (2×2 in / 51×51 mm)</td></tr><tr><td data-label="Requirement">File Size</td><td data-label="Official Spec"><span class="tbl-pill">≤ 240 KB</span></td><td data-label="Quick Note">Aim for 190–220 KB for safety</td></tr><tr><td data-label="Requirement">Format &amp; Color</td><td data-label="Official Spec">JPEG (.jpg), sRGB color</td><td data-label="Quick Note">No black &amp; white, PNG, or HEIC</td></tr><tr><td data-label="Requirement">Head &amp; Glasses</td><td data-label="Official Spec">50%–69% head height</td><td data-label="Quick Note">Plain white/off-white wall; NO eyeglasses</td></tr></tbody></table></div>
+  <div class="disclaimer-note">Always test your finished JPEG with the official US State Department travel.state.gov photo guidelines before submitting DS-160.</div>
+</section><section class="guide-shell">
+  <div class="guide-top-bar">
+    <h2>Why DS-160 Rejects Standard Passport Photos</h2>
+    <div class="lang-toggle" role="group" aria-label="Guide language">
+      <button type="button" class="lang-btn active" data-lang="both">Both (EN + हिन्दी)</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+  </div>
+  <div class="bilingual-card">
+    <div class="lang-block en"><span class="lang-chip">English Guide</span><h3>Rectangular 35×45 mm photos fail immediately</h3><p>A 35×45 mm passport photo is rectangular, whereas the US DS-160 portal requires a <strong>1:1 square</strong>. Always take a fresh photo without eyeglasses, neutral expression, and natural lighting—do not digitally alter facial features or edit out backgrounds with heavy filters.</p></div>
+    <div class="lang-block hi"><span class="lang-chip">सरल हिन्दी गाइड</span><h3>US वीज़ा पोर्टल सामान्य पासपोर्ट फ़ोटो क्यों रिजेक्ट करता है?</h3><p>सामान्य 35×45 mm फ़ोटो आयताकार होती है, जबकि US वीज़ा के लिए <strong>चौकोर (600×600 px)</strong> फ़ोटो ज़रूरी है। चश्मा बिल्कुल उतार दें और चेहरे पर कोई फ़िल्टर या एडिटिंग न करें।</p></div>
+  </div>
+</section><section class="content-card"><h2>Related QuickKB Tools</h2><p class="sub">Jump straight to the next task without re-searching / सीधे अगले उपयोगी टूल पर जाएँ:</p><div class="tools-grid"><a class="tool-tile" href="international-visa-photo.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong>Global Visa Hub</strong><span>UK, EU, CA, AU, SG</span><span class="go">Open Tool →</span></a><a class="tool-tile" href="passport-photo-resizer.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 18c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5"/></svg></span><strong>Passport Photo</strong><span>India 630×810, 3×4</span><span class="go">Open Tool →</span></a><a class="tool-tile" href="photo-checker.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><strong>Photo Rule Checker</strong><span>Check + Auto-Fix</span><span class="go">Open Tool →</span></a><a class="tool-tile" href="passport-photo-sheet-maker.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>4×6 Print Sheet</strong><span>Tile 4–12 copies</span><span class="go">Open Tool →</span></a></div></section>
+  
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#EBF5F3"/><path d="M18 14v30a4 4 0 0 0 4 4h28" stroke="#0F5C52" stroke-width="5" stroke-linecap="round"/><path d="M46 50V20a4 4 0 0 0-4-4H14" stroke="#0F5C52" stroke-width="5" stroke-linecap="round"/><path d="M35 35l12 12M35 35h10M35 35v10" stroke="#EA580C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-word">Quick<span class="dot">·</span>KB</span></a>
+        <p>Lightweight, private browser-based photo, signature, PAN, exam, and passport studio for India and worldwide online forms. All processing runs locally on your device.</p>
+      </div>
+      <div class="foot-col"><h4>Core KB &amp; Size Tools</h4><ul><li><a href="index.html">Exact KB Studio</a></li><li><a href="resize-image-to-20kb.html">Resize to 20KB</a></li><li><a href="compress-image-to-50kb.html">Compress to 50KB</a></li><li><a href="compress-image-to-100kb.html">Compress to 100KB</a></li><li><a href="compress-image-to-200kb.html">Compress to 200KB</a></li></ul></div><div class="foot-col"><h4>Signature &amp; Exam Kits</h4><ul><li><a href="signature-resizer-20kb.html">Signature Studio</a></li><li><a href="pan-card-photo-resizer.html">PAN Card Resizer</a></li><li><a href="exam-photo-resizer.html">All-in-One Exam Kit</a></li><li><a href="name-date-on-photo.html">Name &amp; Date Strip</a></li><li><a href="photo-checker.html">Photo Rule Checker</a></li></ul></div><div class="foot-col"><h4>Passport, Visa &amp; Utility</h4><ul><li><a href="passport-photo-resizer.html">Passport Photo</a></li><li><a href="us-visa-photo-resizer.html">US Visa Photo</a></li><li><a href="international-visa-photo.html">Global Visa Hub</a></li><li><a href="passport-photo-sheet-maker.html">4×6 Print Sheet</a></li><li><a href="format-converter.html">Format Converter</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 QuickKB • Always verify latest specs on the official portal before uploading.</span>
+      <span><a href="photo-ka-size-kam-kaise-kare.html">Hindi Mobile Guide</a> • <a href="about.html">About QuickKB</a> • <a href="privacy.html">Privacy Policy</a> • <a href="contact.html">Contact &amp; Requests</a></span>
+    </div>
+  </div>
+</footer>
+<nav class="bottom-nav" aria-label="Mobile quick navigation"><div class="bottom-nav-inner"><a class="bn-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="bn-item" href="resize-image-to-20kb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>20KB</span></a><a class="bn-item" href="signature-resizer-20kb.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg><span>Sign</span></a><a class="bn-item" href="exam-photo-resizer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/></svg><span>Exams</span></a><button type="button" class="bn-item" data-open-tools aria-label="Open all tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All Tools</span></button></div></nav>
+<script src="assets/app.js" defer></script>
 </body>
 </html>

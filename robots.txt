@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://quickkb.github.io/sitemap.xml
+Sitemap: https://quickkb.github.io/sitemap.txt
