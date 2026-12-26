@@ -925,3 +925,51 @@ details.faq-item[open] summary::after { transform: rotate(45deg); }
 .article-card h2:first-child { margin-top: 0; }
 .article-card p, .article-card li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
 .article-card ul, .article-card ol { padding-left: 20px; display: grid; gap: 7px; }
+/* Mobile overflow & 2-column stacking fix */
+html,
+body,
+main,
+section,
+article {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  .workspace,
+  .tool-grid,
+  .workspace-grid,
+  .grid-2,
+  .main-grid,
+  .editor-grid,
+  .converter-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px;
+  }
+
+  .workspace > *,
+  .tool-grid > *,
+  .workspace-grid > *,
+  .grid-2 > *,
+  .main-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .preview-box,
+  .canvas-wrap,
+  canvas,
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
