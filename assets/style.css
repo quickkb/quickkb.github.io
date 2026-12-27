@@ -925,67 +925,64 @@ details.faq-item[open] summary::after { transform: rotate(45deg); }
 .article-card h2:first-child { margin-top: 0; }
 .article-card p, .article-card li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
 .article-card ul, .article-card ol { padding-left: 20px; display: grid; gap: 7px; }
-/* Mobile exact layout & overflow lock */
+/* === Clean Look + Mobile Full-Width Fix === */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html, body {
+  width: 100%;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
+  /* Halka modern background look (page speed slow nahi hogi) */
+  background: radial-gradient(circle at top right, rgba(15, 118, 110, 0.06), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.05), transparent 45%),
+              var(--bg, #f8fafc);
+}
+
+/* Tool cards ko clean premium look */
+.tool-panel, .preview-panel, .card, .article-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
 @media (max-width: 900px) {
-  header,
-  .site-header,
-  .topbar,
-  .nav-wrap {
-    max-width: 100vw;
-    overflow-x: clip;
-  }
-
-  .header-nav,
-  .nav-links,
-  .tool-pills,
-  .quick-nav {
-    display: flex;
-    flex-wrap: wrap;
-    max-width: 100%;
-    gap: 6px;
-  }
-
-  .tool-grid,
-  .workspace-grid,
-  .tool-workspace,
-  .grid-2,
-  .main-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px;
-    width: 100%;
-  }
-
-  .tool-grid > *,
-  .workspace-grid > *,
-  .tool-workspace > *,
-  .grid-2 > *,
-  .main-grid > *,
-  .tool-panel,
-  .preview-panel,
-  .article-card {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box;
-  }
-
-  table.qk-table,
-  table.qk-table tbody,
-  table.qk-table tr,
-  table.qk-table td {
-    display: block;
+  /* Sabhi main containers ko screen ke andar lock karega */
+  header, main, section, footer,
+  .container, .shell, .wrap, .hero,
+  .tool-grid, .workspace-grid, .tool-workspace, .grid-2, .main-grid {
     width: 100% !important;
     max-width: 100% !important;
-    box-sizing: border-box;
+    min-width: 0 !important;
   }
 
-  table.qk-table td {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+  /* 2-column ko ek ke neeche ek (1 column) karega */
+  .tool-grid, .workspace-grid, .tool-workspace, .grid-2, .main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  /* YAHI ASLI FIX HAI: Preset buttons ko 1 line mein failne se rokega */
+  .preset-row, .preset-list, .presets, .chip-row, .pill-row,
+  .quick-presets, [class*="preset"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    max-width: 100% !important;
+  }
+
+  /* Preview box aur image screen ke andar fit rahenge */
+  .preview-box, .canvas-wrap, canvas, img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Neeche wala chart full width dikhega */
+  table.qk-table, table.qk-table tbody, table.qk-table tr, table.qk-table td {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
+
