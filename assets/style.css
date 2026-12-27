@@ -925,7 +925,7 @@ details.faq-item[open] summary::after { transform: rotate(45deg); }
 .article-card h2:first-child { margin-top: 0; }
 .article-card p, .article-card li { font-size: 0.94rem; color: var(--text-muted); line-height: 1.7; }
 .article-card ul, .article-card ol { padding-left: 20px; display: grid; gap: 7px; }
-/* === Clean Look + Mobile Full-Width Fix === */
+/* === QuickKB Premium Colorful Theme & Clean Mobile Layout === */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -934,20 +934,65 @@ html, body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  /* Halka modern background look (page speed slow nahi hogi) */
-  background: radial-gradient(circle at top right, rgba(15, 118, 110, 0.06), transparent 45%),
-              radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.05), transparent 45%),
-              var(--bg, #f8fafc);
+  background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 40%, #ffffff 100%);
+  color: #0f172a;
 }
 
-/* Tool cards ko clean premium look */
+/* 1. Vibrant Premium Header (Pi7 se zyada modern gradient) */
+header, .site-header, .topbar {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
+  border-bottom: none !important;
+}
+
+header a, .site-header a, .topbar a,
+header .brand, .site-header .brand {
+  color: #ffffff !important;
+}
+
+/* 2. Hero Heading ko compact aur sharp banana */
+.hero, .hero-section {
+  padding: 18px 14px 10px !important;
+  text-align: center;
+}
+
+.hero h1, .hero-section h1 {
+  font-size: clamp(1.35rem, 4.5vw, 2rem) !important;
+  font-weight: 800 !important;
+  background: linear-gradient(90deg, #0f766e, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px !important;
+}
+
+/* 3. Premium Cards & Dashed Upload Box */
 .tool-panel, .preview-panel, .card, .article-card {
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06) !important;
 }
 
+.upload-zone, .dropzone, .drop-area, [class*="upload"] {
+  border: 2px dashed #0d9488 !important;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%) !important;
+  border-radius: 16px !important;
+}
+
+/* 4. Colorful Premium Buttons */
+button.primary, .btn-primary, #resizeBtn, .resize-btn,
+button[type="submit"] {
+  background: linear-gradient(135deg, #0f766e 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* 5. Mobile Full-Width & Zero Side-Scroll Fix */
 @media (max-width: 900px) {
-  /* Sabhi main containers ko screen ke andar lock karega */
   header, main, section, footer,
   .container, .shell, .wrap, .hero,
   .tool-grid, .workspace-grid, .tool-workspace, .grid-2, .main-grid {
@@ -956,14 +1001,15 @@ html, body {
     min-width: 0 !important;
   }
 
-  /* 2-column ko ek ke neeche ek (1 column) karega */
   .tool-grid, .workspace-grid, .tool-workspace, .grid-2, .main-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 14px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
 
-  /* YAHI ASLI FIX HAI: Preset buttons ko 1 line mein failne se rokega */
+  /* Preset buttons ek line mein bahar nahi niklenge */
   .preset-row, .preset-list, .presets, .chip-row, .pill-row,
   .quick-presets, [class*="preset"] {
     display: flex !important;
@@ -972,13 +1018,11 @@ html, body {
     max-width: 100% !important;
   }
 
-  /* Preview box aur image screen ke andar fit rahenge */
   .preview-box, .canvas-wrap, canvas, img {
     max-width: 100% !important;
     height: auto !important;
   }
 
-  /* Neeche wala chart full width dikhega */
   table.qk-table, table.qk-table tbody, table.qk-table tr, table.qk-table td {
     display: block !important;
     width: 100% !important;
